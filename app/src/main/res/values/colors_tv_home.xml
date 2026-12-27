@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="tv_surface_background">#0A0A0D</color>
+    <color name="tv_description_text">#E0E0E0</color>
+    <color name="tv_meta_text_secondary">#C8CCD3</color>
+    <color name="tv_meta_separator_color">#777C88</color>
+    <color name="tv_meta_chip_fill">#52FFFFFF</color>
+    <color name="tv_button_primary_fill">#D5EA32</color>
+    <color name="tv_button_primary_fill_pressed">#BED22A</color>
+    <color name="tv_button_primary_fill_focused">#E0F65B</color>
+    <color name="tv_button_primary_text">#0A0A0D</color>
+    <color name="tv_button_primary_icon">#0A0A0D</color>
+    <color name="tv_button_secondary_fill">#2B10141C</color>
+    <color name="tv_button_secondary_fill_focused">#3AD5EA32</color>
+    <color name="tv_button_secondary_stroke">#B3FFFFFF</color>
+    <color name="tv_button_secondary_stroke_focused">#D5EA32</color>
+    <color name="tv_overlay_left_strong">#E6101118</color>
+    <color name="tv_overlay_left_mid">#9C10111A</color>
+    <color name="tv_overlay_top_vignette">#8C040506</color>
+    <color name="tv_overlay_bottom_mid">#7A0A0A0D</color>
+</resources>

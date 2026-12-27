@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources>
+    <bool
+        name="enable_continue_watching_snap_zoom">true</bool>
+    <bool
+        name="enable_home_top10_rows">true</bool>
+    <bool
+        name="enable_tv_remote_focus_shortcuts">false</bool>
+        
+        <bool name="enable_fixed_tv_hero_scroll">false</bool>
+</resources>

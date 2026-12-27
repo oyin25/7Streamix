@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="streamix_tv_sidebar_width">60dp</dimen>
+    <dimen name="streamix_tv_sidebar_padding_vertical">22dp</dimen>
+    <dimen name="streamix_tv_sidebar_logo_size">42dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_width">60dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_height">54dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_gap">7dp</dimen>
+    <dimen name="streamix_tv_sidebar_icon_size">23dp</dimen>
+    <dimen name="streamix_tv_profile_size">50dp</dimen>
+
+    <dimen name="streamix_tv_hero_height">520dp</dimen>
+    <dimen name="streamix_tv_content_horizontal">48dp</dimen>
+    <dimen name="streamix_tv_hero_content_width">560dp</dimen>
+    <dimen name="streamix_tv_hero_content_bottom">46dp</dimen>
+    <dimen name="streamix_tv_hero_title_size">46sp</dimen>
+    <dimen name="streamix_tv_hero_description_size">17sp</dimen>
+    <dimen name="streamix_tv_hero_button_height">52dp</dimen>
+    <dimen name="streamix_tv_section_title_size">24sp</dimen>
+    <dimen name="streamix_tv_first_row_top">24dp</dimen>
+    <dimen name="streamix_tv_row_spacing">26dp</dimen>
+</resources>

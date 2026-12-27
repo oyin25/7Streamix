@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_choose_title">Choose Your Profile</string>
+    <string name="profile_add">Add</string>
+    <string name="profile_edit">Edit</string>
+    <string name="profile_done">Done</string>
+    <string name="profile_hero_eyebrow">STREAMIX ORIGINAL</string>
+    <string name="profile_hero_headline">New episodes drop this week</string>
+    <string name="profile_cd_edit_badge">Edit profile</string>
+    <string name="profile_cd_avatar">Profile avatar</string>
+</resources>

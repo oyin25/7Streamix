@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="search_surface_background">#09090C</color>
+    <color name="search_text_title">#FFFFFF</color>
+    <color name="search_text_body">#B2BAC6</color>
+    <color name="search_text_muted">#8993A1</color>
+    <color name="search_accent_text">#DDF168</color>
+    <color name="search_action_text">#11140B</color>
+
+    <color name="search_input_fill_default">#D9181D26</color>
+    <color name="search_input_fill_focused">#F01D2530</color>
+    <color name="search_input_stroke_default">#30FFFFFF</color>
+    <color name="search_input_stroke_focused">#FFF1FF89</color>
+
+    <color name="search_chip_text_default">#F6F7FB</color>
+    <color name="search_chip_text_focused">#FFFFFF</color>
+    <color name="search_chip_text_selected">#0A0A0C</color>
+    <color name="search_chip_fill_default">#2E161C24</color>
+    <color name="search_chip_fill_focused">#5B223140</color>
+    <color name="search_chip_fill_selected">#D5EA32</color>
+    <color name="search_chip_stroke_default">#28FFFFFF</color>
+    <color name="search_chip_stroke_focused">#FFF1FF89</color>
+    <color name="search_chip_stroke_selected">#B3FFFFFF</color>
+
+    <color name="search_section_fill">#CC141A22</color>
+    <color name="search_section_stroke">#1FFFFFFF</color>
+
+    <color name="search_orb_primary_inner">#58D7EE55</color>
+    <color name="search_orb_primary_mid">#1ED7EE55</color>
+    <color name="search_orb_primary_outer">#00D7EE55</color>
+    <color name="search_orb_secondary_inner">#4A4DB9FF</color>
+    <color name="search_orb_secondary_mid">#164DB9FF</color>
+    <color name="search_orb_secondary_outer">#004DB9FF</color>
+
+    <color name="search_vignette_left">#B5090A0C</color>
+    <color name="search_vignette_top">#73090A0C</color>
+    <color name="search_vignette_bottom">#66090A0C</color>
+</resources>

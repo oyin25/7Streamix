@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="choose_profile" type="layout">@layout/choose_profile_tv</item>
+    <item name="debug" type="layout">@layout/debug_tv</item>
+    <item name="detail_source_picker" type="layout">@layout/detail_source_picker_tv</item>
+    <item name="details" type="layout">@layout/details_tv</item>
+    <item name="dialog_premium_upgrade" type="layout">@layout/dialog_premium_upgrade_tv</item>
+    <item name="download" type="layout">@layout/download_tv</item>
+    <item name="download_fragment" type="layout">@layout/download_fragment_tv</item>
+    <item name="fragment_live_tv" type="layout">@layout/fragment_live_tv_tv</item>
+    <item name="home_fragment" type="layout">@layout/home_fragment_tv</item>
+    <item name="item_episode" type="layout">@layout/item_episode_tv</item>
+    <item name="item_live_channel" type="layout">@layout/item_live_channel_tv</item>
+    <item name="item_live_competition" type="layout">@layout/item_live_competition_tv</item>
+    <item name="item_live_event" type="layout">@layout/item_live_event_tv</item>
+    <item name="item_live_replay" type="layout">@layout/item_live_replay_tv</item>
+    <item name="item_live_score_match" type="layout">@layout/item_live_score_match_tv</item>
+    <item name="item_offline_download" type="layout">@layout/item_offline_download_tv</item>
+    <item name="item_profile" type="layout">@layout/item_profile_tv</item>
+    <item name="item_profile_action" type="layout">@layout/item_profile_action_tv</item>
+    <item name="item_provider_chip" type="layout">@layout/item_provider_chip_tv</item>
+    <item name="item_provider_spotlight" type="layout">@layout/item_provider_spotlight_tv</item>
+    <item name="login" type="layout">@layout/login_tv</item>
+    <item name="main" type="layout">@layout/main_tv</item>
+    <item name="movie_fragment" type="layout">@layout/movie_fragment_tv</item>
+    <item name="pair_tv" type="layout">@layout/pair_tv_tv</item>
+    <item name="player" type="layout">@layout/player_tv</item>
+    <item name="player_settings_overlay" type="layout">@layout/player_settings_overlay_tv</item>
+    <item name="profile" type="layout">@layout/profile_tv</item>
+    <item name="provider" type="layout">@layout/provider_tv</item>
+    <item name="search_fragment" type="layout">@layout/search_fragment_tv</item>
+    <item name="series_fragment" type="layout">@layout/series_fragment_tv</item>
+</resources>

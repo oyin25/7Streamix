@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="profile_avatar_size">120dp</dimen>
+    <dimen name="profile_grid_spacing">7dp</dimen>
+    <dimen name="profile_name_text_size">16sp</dimen>
+    <dimen name="profile_title_text_size">30sp</dimen>
+    <dimen name="profile_edit_badge_size">44dp</dimen>
+    <dimen name="profile_screen_padding">72dp</dimen>
+</resources>

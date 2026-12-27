@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/reel_bg">
+
+    <!-- One full-height reel per swipe. -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/reels_recycler"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:overScrollMode="never" />
+
+    <!-- Keeps the Activity controls readable over bright trailers. -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:layout_gravity="top"
+        android:background="@drawable/bg_reel_scrim_top" />
+
+    <LinearLayout
+        android:id="@+id/reels_top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="14dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="8dp">
+
+        <ImageButton
+            android:id="@+id/reels_btn_back"
+            style="@style/ReelGlassButton"
+            android:layout_width="@dimen/reel_glass_button"
+            android:layout_height="@dimen/reel_glass_button"
+            android:contentDescription="@string/reels_back"
+            android:src="@drawable/ic_reel_back" />
+
+        <TextView
+            style="@style/ReelText.TopTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="@string/reels_title" />
+
+        <ImageButton
+            android:id="@+id/reels_btn_mute"
+            style="@style/ReelGlassButton"
+            android:layout_width="@dimen/reel_glass_button"
+            android:layout_height="@dimen/reel_glass_button"
+            android:contentDescription="@string/reels_unmute"
+            android:src="@drawable/ic_reel_volume_off" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/reels_loader"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/reel_accent"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/reels_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/reels_state_title"
+            style="@style/ReelText.StateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/reels_state_body"
+            style="@style/ReelText.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/reels_state_action"
+            style="@style/ReelText.Chip"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_reel_glass_pill"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="@string/reels_retry"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/reels_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/reel_progress_height"
+        android:layout_gravity="bottom"
+        android:max="1000"
+        android:maxHeight="@dimen/reel_progress_height"
+        android:minHeight="@dimen/reel_progress_height"
+        android:progress="0"
+        android:progressDrawable="@drawable/bg_reel_progress" />
+
+</FrameLayout>

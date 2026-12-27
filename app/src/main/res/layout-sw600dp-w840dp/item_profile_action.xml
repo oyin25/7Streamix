@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="154dp"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:paddingTop="@dimen/profile_grid_spacing"
+    android:paddingBottom="@dimen/profile_grid_spacing"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <FrameLayout
+        android:id="@+id/frame_action"
+        android:layout_width="@dimen/profile_avatar_size"
+        android:layout_height="@dimen/profile_avatar_size"
+        android:background="@drawable/bg_tile_add_edit"
+        android:foreground="@drawable/ripple_avatar_mask"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        android:elevation="2dp">
+
+        <ImageView
+            android:id="@+id/img_action_icon"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_add_plus"
+            android:alpha="0.92"
+            android:scaleType="centerInside" />
+
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/txt_action_label"
+        android:layout_width="138dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="11dp"
+        android:textColor="#BFC2CA"
+        android:textSize="@dimen/profile_name_text_size"
+        android:gravity="center"
+        android:maxLines="1"
+        android:ellipsize="end"
+        tools:text="Add" />
+
+</LinearLayout>

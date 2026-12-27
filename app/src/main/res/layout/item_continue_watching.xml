@@ -1,0 +1,111 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/cwRoot"
+	android:layout_width="230dp"
+	android:layout_height="match_parent"
+	android:layout_marginEnd="14dp"
+	android:clickable="true"
+	android:focusable="true"
+	android:focusableInTouchMode="false"
+	android:foreground="?android:attr/selectableItemBackground"
+	android:orientation="vertical">
+	<androidx.cardview.widget.CardView
+		android:id="@+id/cwCard"
+		android:layout_width="match_parent"
+		android:layout_height="130dp"
+		app:cardBackgroundColor="#111111"
+		app:cardCornerRadius="18dp"
+		app:cardElevation="0dp"
+		android:duplicateParentState="true"
+		android:foreground="?android:attr/selectableItemBackground"
+		app:cardUseCompatPadding="false"
+		app:cardPreventCornerOverlap="false">
+		<FrameLayout
+			android:id="@+id/frame_layout3"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+			<ImageView
+				android:id="@+id/cwPosterImage"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:src="@drawable/streamix_overlay_1"
+				android:scaleType="centerCrop"
+				android:focusable="false" />
+			<FrameLayout
+				android:id="@+id/cwPlayCircle"
+				android:layout_width="54dp"
+				android:layout_height="54dp"
+				android:background="@drawable/bg_cw_play_circle"
+				android:layout_gravity="center_horizontal|center_vertical">
+				<ImageView
+					android:id="@+id/cwPlayIcon"
+					android:layout_width="24dp"
+					android:layout_height="24dp"
+					android:src="@drawable/ic_play"
+					android:scaleType="center"
+					android:layout_gravity="center_horizontal|center_vertical"
+					android:focusable="false"
+					android:tint="#FFFFFF" />
+			</FrameLayout>
+			<ProgressBar
+				android:id="@+id/cwProgressBar"
+				android:layout_width="match_parent"
+				android:layout_height="5dp"
+				android:indeterminate="false"
+				style="?android:progressBarStyleHorizontal"
+				android:layout_gravity="bottom"
+				android:focusable="false"
+				android:progressTint="#FFD21E"
+				android:progressBackgroundTint="#333333" />
+		</FrameLayout>
+	</androidx.cardview.widget.CardView>
+	<LinearLayout
+		android:id="@+id/cwInfoRow"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center_vertical"
+		android:orientation="horizontal">
+		<LinearLayout
+			android:id="@+id/cwTextBox"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:paddingLeft="4dp"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<TextView
+				android:id="@+id/cwTitle"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="Movie title"
+				android:textSize="15sp"
+				android:textColor="#FFFFFF"
+				android:focusable="false"
+				android:maxLines="1"
+				android:ellipsize="end" />
+			<TextView
+				android:id="@+id/cwProgressText"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="2dp"
+				android:text="Continue at 1m 18s"
+				android:textSize="10sp"
+				android:textColor="#9E9E9E"
+				android:focusable="false"
+				android:maxLines="1"
+				android:ellipsize="end" />
+		</LinearLayout>
+		<TextView
+			android:id="@+id/cwRemoveButton"
+			android:layout_width="40dp"
+			android:layout_height="40dp"
+			android:background="?android:attr/selectableItemBackgroundBorderless"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="×"
+			android:textSize="34sp"
+			android:textColor="#FFFFFF"
+			android:focusable="true"
+			android:focusableInTouchMode="false" />
+	</LinearLayout>
+</LinearLayout>

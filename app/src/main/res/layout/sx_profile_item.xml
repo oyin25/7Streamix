@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="152dp" android:layout_height="wrap_content"
+    android:orientation="vertical" android:gravity="center_horizontal"
+    android:paddingTop="8dp" android:paddingBottom="16dp"
+    android:focusable="true" android:clickable="true"
+    android:descendantFocusability="blocksDescendants"
+    android:clipChildren="false" android:clipToPadding="false"
+    android:importantForAccessibility="yes">
+    <FrameLayout android:id="@+id/sx_profile_art"
+        android:layout_width="128dp" android:layout_height="128dp"
+        android:background="@drawable/sx_profile_avatar_base">
+        <ImageView android:id="@+id/sx_profile_portrait"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:src="@drawable/sx_profile_smile"
+            android:contentDescription="@null" android:importantForAccessibility="no" />
+        <TextView android:id="@+id/sx_profile_kids"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="9dp"
+            android:paddingStart="8dp" android:paddingEnd="8dp"
+            android:paddingTop="3dp" android:paddingBottom="3dp"
+            android:text="@string/sx_profile_kids" android:textColor="#FFFFFF"
+            android:textSize="9sp" android:letterSpacing="0.1" android:textStyle="bold"
+            android:background="@drawable/sx_profile_kids_badge"
+            android:visibility="gone" android:importantForAccessibility="no" />
+        <FrameLayout android:id="@+id/sx_profile_edit_overlay"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="#80000000" android:visibility="gone"
+            android:importantForAccessibility="no">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent"
+                android:src="@drawable/sx_profile_edit" android:contentDescription="@null" />
+        </FrameLayout>
+        <View android:id="@+id/sx_profile_ring"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+    <TextView android:id="@+id/sx_profile_name"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="8dp" android:paddingEnd="8dp"
+        android:layout_marginTop="12dp" android:gravity="center"
+        android:textColor="@color/sx_profile_text" android:textSize="17sp"
+        android:maxLines="2" android:minLines="2" android:ellipsize="end"
+        android:lineSpacingExtra="2dp" android:includeFontPadding="false"
+        android:importantForAccessibility="no" />
+</LinearLayout>

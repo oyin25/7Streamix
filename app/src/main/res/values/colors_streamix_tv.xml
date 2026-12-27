@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="streamix_tv_background">#050607</color>
+    <color name="streamix_tv_surface">#0B0E13</color>
+    <color name="streamix_tv_lime">#D5EA32</color>
+    <color name="streamix_tv_text_primary">#FFFFFFFF</color>
+    <color name="streamix_tv_text_secondary">#D0D5DC</color>
+    <color name="streamix_tv_text_tertiary">#8E98A6</color>
+    <color name="streamix_tv_button_primary_content">#111400</color>
+</resources>

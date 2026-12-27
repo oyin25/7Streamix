@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="movie_surface_background">#0A0A0C</color>
+    <color name="movie_backdrop_overlay">#8C050608</color>
+    <color name="movie_subtitle_text">#B0B4BC</color>
+    <color name="movie_chip_text_default">#F2F4F7</color>
+    <color name="movie_chip_text_focused">#FFFFFF</color>
+    <color name="movie_chip_text_selected">#0A0A0C</color>
+    <color name="movie_chip_fill_default">#2B13171D</color>
+    <color name="movie_chip_fill_focused">#38192028</color>
+    <color name="movie_chip_fill_selected">#D5EA32</color>
+    <color name="movie_chip_stroke_default">#33FFFFFF</color>
+    <color name="movie_chip_stroke_focused">#88D5EA32</color>
+    <color name="movie_chip_stroke_selected">#B3FFFFFF</color>
+    <color name="movie_backdrop_scrim_left_strong">#F00A0A0C</color>
+    <color name="movie_backdrop_scrim_left_mid">#B30A0A0C</color>
+    <color name="movie_backdrop_scrim_top">#B3050507</color>
+    <color name="movie_backdrop_scrim_bottom_mid">#990A0A0C</color>
+</resources>

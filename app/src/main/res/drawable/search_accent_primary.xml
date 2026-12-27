@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="260dp"
+        android:startColor="@color/search_orb_primary_inner"
+        android:centerColor="@color/search_orb_primary_mid"
+        android:endColor="@color/search_orb_primary_outer" />
+</shape>

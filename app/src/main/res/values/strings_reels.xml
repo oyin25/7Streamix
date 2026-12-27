@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reels_title">Reels</string>
+    <string name="reels_back">Back</string>
+    <string name="reels_mute">Mute trailer</string>
+    <string name="reels_unmute">Unmute trailer</string>
+
+    <string name="reels_drawer_title">Reels</string>
+    <string name="reels_drawer_subtitle">Swipe movie &amp; TV trailers</string>
+
+    <string name="reels_watch_now">Watch now</string>
+    <string name="reels_details">Details</string>
+    <string name="reels_like">Like</string>
+    <string name="reels_save">Save</string>
+    <string name="reels_saved">Saved</string>
+    <string name="reels_share">Share</string>
+    <string name="reels_close">Close</string>
+    <string name="reels_list_added">Added to My List</string>
+    <string name="reels_list_removed">Removed from My List</string>
+    <string name="reels_share_text">Watch %1$s on Streamix</string>
+
+    <string name="reels_rating_format">%1$.1f</string>
+    <string name="reels_runtime_minutes">%1$d min</string>
+    <string name="reels_runtime_hours">%1$dh</string>
+    <string name="reels_runtime_hours_minutes">%1$dh %2$dm</string>
+
+    <string name="reels_where_to_watch">Where to watch</string>
+    <string name="reels_availability_note">Availability can vary by country and provider.</string>
+    <string name="reels_option_streamix_title">Watch on Streamix</string>
+    <string name="reels_option_streamix_subtitle">Open this title in Streamix</string>
+    <string name="reels_option_cinema_title">In cinemas</string>
+    <string name="reels_option_cinema_subtitle">Showtimes and tickets</string>
+    <string name="reels_option_streaming_title">Streaming</string>
+    <string name="reels_option_streaming_subtitle">Open provider</string>
+    <string name="reels_option_rent_title">Rent or buy</string>
+    <string name="reels_option_rent_subtitle">Open digital store</string>
+    <string name="reels_link_error">Couldn\'t open that link</string>
+
+    <string name="reels_empty_title">No reels yet</string>
+    <string name="reels_empty_body">New movie and TV trailers will appear here.</string>
+    <string name="reels_feed_not_connected_body">The Reels screen is ready, but your catalogue feed has not been connected yet.</string>
+    <string name="reels_error_title">Couldn\'t load reels</string>
+    <string name="reels_error_body">Check your connection and try again.</string>
+    <string name="reels_retry">Try again</string>
+</resources>

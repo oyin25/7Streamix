@@ -1,0 +1,79 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/trailerRoot"
+	android:layout_width="230dp"
+	android:layout_height="match_parent"
+	android:layout_marginEnd="14dp"
+	android:clickable="true"
+	android:focusable="true"
+	android:focusableInTouchMode="false"
+	android:foreground="?android:attr/selectableItemBackground"
+	android:orientation="vertical">
+	<androidx.cardview.widget.CardView
+		android:id="@+id/trailerCard"
+		android:layout_width="match_parent"
+		android:layout_height="125dp"
+		app:cardBackgroundColor="#151515"
+		app:cardCornerRadius="10dp"
+		app:cardElevation="0dp"
+		app:cardUseCompatPadding="false"
+		app:cardPreventCornerOverlap="false">
+		<FrameLayout
+			android:id="@+id/frame_layout4"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent">
+			<ImageView
+				android:id="@+id/trailerThumb"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:src="@drawable/streamix_overlay_1"
+				android:scaleType="centerCrop"
+				android:focusable="false" />
+			<View
+				android:id="@+id/view2"
+				android:layout_width="match_parent"
+				android:layout_height="match_parent"
+				android:background="@color/transparent" />
+			<FrameLayout
+				android:id="@+id/frame_layout6"
+				android:layout_width="48dp"
+				android:layout_height="48dp"
+				android:background="@drawable/bg_cw_play_circle"
+				android:layout_gravity="center_horizontal|center_vertical">
+				<ImageView
+					android:id="@+id/imageview2"
+					android:layout_width="22dp"
+					android:layout_height="22dp"
+					android:src="@drawable/ic_play"
+					android:scaleType="center"
+					android:layout_gravity="center_horizontal|center_vertical"
+					android:focusable="false"
+					android:tint="#FFFFFF" />
+			</FrameLayout>
+		</FrameLayout>
+	</androidx.cardview.widget.CardView>
+	<TextView
+		android:id="@+id/trailerName"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="8dp"
+		android:text="Official Trailer"
+		android:textSize="14sp"
+		android:textStyle="bold"
+		android:focusable="false"
+		android:maxLines="2"
+		android:ellipsize="end" />
+	<TextView
+		android:id="@+id/trailerType"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="2dp"
+		android:text="Trailer"
+		android:textSize="12sp"
+		android:textColor="#9E9E9E"
+		android:focusable="false"
+		android:maxLines="1"
+		android:ellipsize="end" />
+</LinearLayout>

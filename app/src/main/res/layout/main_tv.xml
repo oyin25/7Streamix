@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/streamix_tv_background">
+    <LinearLayout
+        android:id="@+id/linear1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+        <FrameLayout
+            android:id="@+id/frame"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+            <LinearLayout
+                android:id="@+id/tvMainRow"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+                <!--
+                    Compact TV sidebar.
+                    Fixed to 88dp.
+                    No card/panel background.
+                -->
+                <FrameLayout
+                    android:id="@+id/tvSidebar"
+                    android:layout_width="88dp"
+                    android:layout_height="match_parent"
+                    android:background="#FF000000"
+                    android:paddingStart="6dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="10dp">
+                    <LinearLayout
+                        android:id="@+id/tvSidebarRail"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/transparent"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp">
+                        <!-- Small logo only -->
+                        <ImageView
+                            android:id="@+id/tvSidebarLogo"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="12dp"
+                            android:contentDescription="@string/main_sidebar_logo_description"
+                            android:focusable="false"
+                            android:scaleType="centerInside"
+                            android:src="@drawable/main_sidebar_logo" />
+                        <!--
+                            Real vertical PillBottomNavView is injected here.
+                            No Browse title.
+                            No navigation labels when LABEL_NEVER is used.
+                        -->
+                        <FrameLayout
+                            android:id="@+id/bottom_nav_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1"
+                            android:clipChildren="false"
+                            android:clipToPadding="false" />
+                        <!--
+                            Sport page shortcut.
+                            Separate from the pill nav on purpose: the pill
+                            selects on focus (it switches ViewPager pages as the
+                            D-pad passes over it), but Sport opens its own
+                            screen, so it must only open on OK.
+                        -->
+                        <FrameLayout
+                            android:id="@+id/tvNavSport"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginBottom="8dp"
+                            android:layout_gravity="center_horizontal"
+                            android:background="@drawable/tv_sidebar_rail_item_selector"
+                            android:clickable="true"
+                            android:contentDescription="@string/main_nav_sport"
+                            android:defaultFocusHighlightEnabled="false"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusDown="@id/tvNavSettings">
+                            <LinearLayout
+                                android:id="@+id/tvNavSportContent"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:duplicateParentState="true"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <ImageView
+                                    android:id="@+id/tvNavSportIcon"
+                                    android:layout_width="21dp"
+                                    android:layout_height="21dp"
+                                    android:contentDescription="@null"
+                                    android:duplicateParentState="true"
+                                    android:focusable="false"
+                                    android:scaleType="centerInside"
+                                    android:src="@drawable/ic_live_generic_sport"
+                                    android:tint="@color/tv_sidebar_rail_icon_tint" />
+                            </LinearLayout>
+                        </FrameLayout>
+                        <!--
+                            Settings stays separate because it is not
+                            a ViewPager destination.
+                        -->
+                        <FrameLayout
+                            android:id="@+id/tvNavSettings"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginBottom="8dp"
+                            android:background="@drawable/tv_sidebar_rail_item_selector"
+                            android:clickable="true"
+                            android:defaultFocusHighlightEnabled="false"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:layout_gravity="center_horizontal"
+                            android:nextFocusDown="@id/profileAvatar">
+                            <LinearLayout
+                                android:id="@+id/tvNavSettingsContent"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:duplicateParentState="true"
+                                android:gravity="center"
+                                android:orientation="horizontal">
+                                <ImageView
+                                    android:id="@+id/imageview13"
+                                    android:layout_width="21dp"
+                                    android:layout_height="21dp"
+                                    android:contentDescription="@string/main_nav_settings"
+                                    android:duplicateParentState="true"
+                                    android:focusable="false"
+                                    android:scaleType="centerInside"
+                                    android:src="@drawable/main_ic_sidebar_settings"
+                                    android:tint="@color/tv_sidebar_rail_icon_tint" />
+                                <!--
+                                    Kept for resource compatibility,
+                                    but hidden for compact TV design.
+                                -->
+                                <TextView
+                                    android:id="@+id/textview12"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:visibility="gone"
+                                    android:duplicateParentState="true"
+                                    android:focusable="false"
+                                    android:text="@string/main_nav_settings"
+                                    android:textColor="@color/tv_sidebar_rail_text_tint"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+                        <!-- Profile -->
+                        <ImageView
+                            android:id="@+id/profileAvatar"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:layout_marginBottom="2dp"
+                            android:background="@drawable/tv_sidebar_profile_selector"
+                            android:clickable="true"
+                            android:contentDescription="@string/streamix_tv_profile"
+                            android:defaultFocusHighlightEnabled="false"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusUp="@id/tvNavSettings"
+                            android:padding="4dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/tv_ic_profile" />
+                    </LinearLayout>
+                </FrameLayout>
+                <!-- Main TV content -->
+                <FrameLayout
+                    android:id="@+id/tvContentFrame"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/streamix_tv_background"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false">
+                    <androidx.viewpager.widget.ViewPager
+                        android:id="@+id/viewpager1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:clipChildren="false"
+                        android:clipToPadding="false" />
+                    <!--
+                        Black-to-transparent blend.
+
+                        IMPORTANT:
+                        Width is also exactly 88dp.
+                        It does not extend farther than the sidebar width.
+                    -->
+                    <View
+                        android:id="@+id/tvSidebarContentBlend"
+                        android:layout_width="36dp"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:background="@drawable/tv_sidebar_content_blend"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:importantForAccessibility="no" />
+                    <!-- Binding compatibility -->
+                    <com.google.android.material.bottomnavigation.BottomNavigationView
+                        android:id="@+id/bottomnavigation1"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:layout_gravity="bottom"
+                        android:focusable="false"
+                        android:visibility="gone"
+                        tools:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+            <!-- ========================================================= -->
+            <!-- MainBinding compatibility views                          -->
+            <!-- All corresponding mobile IDs and view types are retained -->
+            <!-- ========================================================= -->
+            <LinearLayout
+                android:id="@+id/linear11"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <RelativeLayout
+                    android:id="@+id/relativelayout2"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp">
+                    <LinearLayout
+                        android:id="@+id/linear9"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/iconMenu"
+                            android:layout_width="1dp"
+                            android:layout_height="1dp"
+                            android:focusable="false" />
+                        <ImageView
+                            android:id="@+id/iconSearch"
+                            android:layout_width="1dp"
+                            android:layout_height="1dp"
+                            android:focusable="false" />
+                        <FrameLayout
+                            android:id="@+id/frame_layout10"
+                            android:layout_width="1dp"
+                            android:layout_height="1dp">
+                            <ImageView
+                                android:id="@+id/iconBell"
+                                android:layout_width="1dp"
+                                android:layout_height="1dp"
+                                android:focusable="false" />
+                            <TextView
+                                android:id="@+id/notificationBadge"
+                                android:layout_width="1dp"
+                                android:layout_height="1dp"
+                                android:focusable="false"
+                                android:textSize="1sp" />
+                        </FrameLayout>
+                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/imageview5"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:focusable="false" />
+                </RelativeLayout>
+            </LinearLayout>
+            <!--
+                Mobile bottom-row IDs retained on TV.
+
+                bottom_nav_container is NOT duplicated because the visible
+                sidebar container above already uses that exact ID and type.
+            -->
+            <LinearLayout
+                android:id="@+id/bottom_bar_row"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <Space
+                    android:id="@+id/space2"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp" />
+                <FrameLayout
+                    android:id="@+id/extra_action_button"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:focusable="false">
+                    <ImageView
+                        android:id="@+id/imageview2"
+                        android:layout_width="1dp"
+                        android:layout_height="1dp"
+                        android:focusable="false" />
+                </FrameLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

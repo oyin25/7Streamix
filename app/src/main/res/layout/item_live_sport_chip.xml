@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/sport_chip_root"
+    android:layout_width="wrap_content"
+    android:layout_height="42dp"
+    android:layout_marginEnd="10dp"
+    android:background="@drawable/bg_live_chip"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingEnd="15dp">
+
+    <ImageView
+        android:id="@+id/sport_chip_icon"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:contentDescription="@null"
+        android:tint="@color/live_text_primary"/>
+
+    <TextView
+        android:id="@+id/sport_chip_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:maxLines="1"
+        android:textColor="@color/live_text_primary"
+        android:textSize="13sp"
+        android:textStyle="bold"/>
+</LinearLayout>

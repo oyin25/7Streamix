@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_badge">YouTube</string>
+    <string name="youtube_search_row_title">On YouTube</string>
+    <string name="youtube_opening">Opening YouTube video…</string>
+    <string name="youtube_embed_blocked">The owner of this video does not allow it to be played outside YouTube.</string>
+    <string name="youtube_unavailable">This video is unavailable or private.</string>
+    <string name="youtube_resolve_failed">Could not load this YouTube video. Check your connection and try again.</string>
+</resources>

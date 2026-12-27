@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="live_bg">#080A0D</color>
+    <color name="live_surface">#111419</color>
+    <color name="live_surface_2">#171B21</color>
+    <color name="live_surface_3">#20252D</color>
+    <color name="live_surface_4">#262C35</color>
+    <color name="live_text_primary">#FFFFFFFF</color>
+    <color name="live_text_secondary">#AAB0BB</color>
+    <color name="live_text_muted">#727A87</color>
+    <color name="live_accent">#FFC107</color>
+    <color name="live_accent_dark">#D6A300</color>
+    <color name="live_accent_soft">#33FFC107</color>
+    <color name="live_accent_faint">#14FFC107</color>
+    <color name="live_status">#31D07C</color>
+    <color name="live_status_soft">#3031D07C</color>
+    <color name="live_finished">#8D96A5</color>
+    <color name="live_upcoming">#5FA8FF</color>
+    <color name="live_danger">#FF4D64</color>
+    <color name="live_divider">#252A32</color>
+    <color name="live_scrim">#B3000000</color>
+</resources>

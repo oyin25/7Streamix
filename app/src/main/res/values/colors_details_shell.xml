@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="detail_surface_background">#0A0A0D</color>
+    <color name="detail_back_button_fill">#2A141821</color>
+    <color name="detail_back_button_focus_stroke">#FFE8F56B</color>
+    <color name="detail_back_button_focus_fill">#451F2632</color>
+    <color name="detail_meta_text">#C2C7CF</color>
+    <color name="detail_primary_button_fill">#D5EA32</color>
+    <color name="detail_primary_button_fill_focused">#E4F66A</color>
+    <color name="detail_primary_button_text">#0A0A0D</color>
+    <color name="detail_secondary_button_fill">#24151A22</color>
+    <color name="detail_secondary_button_fill_focused">#38222A35</color>
+    <color name="detail_secondary_button_stroke">#4DFFFFFF</color>
+    <color name="detail_secondary_button_stroke_focused">#FFE8F56B</color>
+    <color name="detail_rating_chip_fill">#44101218</color>
+    <color name="detail_poster_frame_fill">#14161B24</color>
+    <color name="detail_poster_frame_stroke">#3DFFFFFF</color>
+    <color name="detail_overlay_left_strong">#F00A0A0D</color>
+    <color name="detail_overlay_left_mid">#B00D1018</color>
+    <color name="detail_overlay_top">#7D040506</color>
+    <color name="detail_overlay_bottom_mid">#8C0A0A0D</color>
+</resources>

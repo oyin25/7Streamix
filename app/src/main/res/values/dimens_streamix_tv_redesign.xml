@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Merge these into your existing res/values/dimens.xml.
+    Values assume the standard Android TV 960dp reference canvas
+    (TV is conventionally designed at 960x540dp regardless of actual panel resolution).
+
+    Entries marked UPDATE already exist in your project under these exact names —
+    just change the value. Entries marked NEW don't exist yet.
+-->
+<resources>
+
+    <!-- ===== Sidebar — all UPDATE (already referenced in main.xml) ===== -->
+ <dimen name="streamix_tv_sidebar_width">50dp</dimen>
+    <dimen name="streamix_tv_sidebar_padding_vertical">20dp</dimen>
+    <dimen name="streamix_tv_sidebar_logo_size">34dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_width">52dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_height">52dp</dimen>
+    <dimen name="streamix_tv_sidebar_item_gap">12dp</dimen>
+    <dimen name="streamix_tv_sidebar_icon_size">22dp</dimen>
+    <dimen name="streamix_tv_profile_size">44dp</dimen>
+
+    <!-- ===== Hero — width is UPDATE, the other three are NEW ===== -->
+    <!-- Suggested value — keep this roughly 40-60dp wider than
+         streamix_tv_hero_content_width so the copy never touches the fade edge. -->
+    <dimen name="streamix_tv_hero_content_width">460dp</dimen>
+
+    <!-- NEW — width of the left cinema scrim (view12). -->
+    <dimen name="streamix_tv_hero_scrim_width">600dp</dimen>
+
+    <!-- NEW — replaces the hardcoded 210dp on heroBottomFade. -->
+    <dimen name="streamix_tv_hero_bottom_fade_height">224dp</dimen>
+
+    <!-- NEW — negative margin on tvHeroScrollSpacer that overlaps the first
+         row into the fade. Check this against streamix_tv_hero_content_bottom
+         + streamix_tv_hero_button_height so posters clear the button row. -->
+    <dimen name="streamix_tv_hero_row_overlap">-64dp</dimen>
+
+</resources>

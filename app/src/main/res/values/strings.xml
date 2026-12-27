@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">7 Streamix</string>
+    <string name="hero_title">Notes from the Last Row</string>
+    <string name="hero_description">A literature professor discovers a student\'s talent and offers him writing lessons — but as he sinks into the story, their sessions spiral into chaos.</string>
+    <string name="play">Play</string>
+    <string name="more_info">More Info</string>
+    <string name="trending_now">Trending Now</string>
+    <string name="netflix_originals">Netflix Originals</string>
+    <string name="continue_watching">Continue Watching</string>
+    <string name="play_with_streamix">Streamix Player</string>
+    <string name="basic_error">Application error</string>
+</resources>

@@ -1,0 +1,95 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/episodeItemRoot"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:clickable="true"
+	android:focusable="true"
+	android:foreground="?android:attr/selectableItemBackground"
+	android:gravity="top"
+	android:orientation="horizontal"
+	android:paddingTop="10dp"
+	android:paddingBottom="10dp">
+	<FrameLayout
+		android:id="@+id/frame_layout3"
+		android:layout_width="142dp"
+		android:layout_height="80dp">
+		<ImageView
+			android:id="@+id/episodeImage"
+			android:layout_width="match_parent"
+			android:layout_height="match_parent"
+			android:background="@drawable/bg_poster_card"
+			android:src="@drawable/poster_placeholder_1"
+			android:scaleType="centerCrop"
+			android:focusable="false"
+			android:contentDescription="Episodeartwork" />
+		<ImageView
+			android:id="@+id/episodePlayIcon"
+			android:layout_width="32dp"
+			android:layout_height="32dp"
+			android:padding="7dp"
+			android:src="@drawable/play"
+			android:scaleType="center"
+			android:layout_gravity="center_horizontal|center_vertical"
+			android:focusable="false"
+			android:contentDescription="Playepisode"
+			app:tint="@android:color/white" />
+	</FrameLayout>
+	<LinearLayout
+		android:id="@+id/linear4"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:layout_weight="1"
+		android:layout_marginStart="12dp">
+		<TextView
+			android:id="@+id/episodeTitle"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="1. Winter Is Coming"
+			android:textSize="14sp"
+			android:textStyle="bold"
+			android:textColor="@android:color/white"
+			android:ellipsize="end"
+			android:maxLines="2"
+			android:focusable="false" />
+		<TextView
+			android:id="@+id/episodeMeta"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="4dp"
+			android:text="S1 E1 • 62 min"
+			android:textSize="11sp"
+			android:textColor="#B8B8B8"
+			android:ellipsize="end"
+			android:maxLines="1"
+			android:focusable="false" />
+		<TextView
+			android:id="@+id/episodeOverview"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="5dp"
+			android:text="Episode description"
+			android:textColor="#D0D0D0"
+			android:textSize="11.5sp"
+			android:ellipsize="end"
+			android:maxLines="2"
+			android:focusable="false" />
+	</LinearLayout>
+	<ImageView
+		android:id="@+id/episodeDownloadButton"
+		android:layout_width="42dp"
+		android:layout_height="42dp"
+		android:padding="10dp"
+		android:background="@drawable/bg_button_info"
+		android:src="@drawable/ic_download_streamix"
+		android:scaleType="centerInside"
+		android:layout_gravity="center_vertical"
+		android:layout_marginStart="8dp"
+		android:layout_marginEnd="2dp"
+		android:contentDescription="Downloadepisode"
+		android:focusable="false"
+		app:tint="@android:color/white" />
+</LinearLayout>

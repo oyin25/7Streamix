@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="sx_profile_screen_padding">40dp</dimen>
+    <dimen name="sx_profile_title_size">42sp</dimen>
+    <dimen name="sx_profile_content_padding">40dp</dimen>
+    <dimen name="sx_profile_grid_gap">36dp</dimen>
+    <dimen name="sx_profile_avatar_max">164dp</dimen>
+</resources>

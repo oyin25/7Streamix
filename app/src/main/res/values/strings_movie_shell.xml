@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="movie_page_title">Movies</string>
+    <string name="movie_page_subtitle">Browse your favorite cinematic experiences</string>
+    <string name="movie_chip_all">All Movies</string>
+    <string name="movie_chip_action">Action</string>
+    <string name="movie_chip_comedy">Comedy</string>
+    <string name="movie_chip_horror">Horror</string>
+    <string name="movie_chip_scifi">Sci-Fi</string>
+    <string name="movie_backdrop_content_description">Movie page background artwork</string>
+</resources>

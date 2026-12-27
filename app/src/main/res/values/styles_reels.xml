@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ReelText">
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">@color/reel_text_primary</item>
+    </style>
+
+    <style name="ReelText.TopTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="ReelText.Title">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+        <item name="android:lineSpacingMultiplier">0.96</item>
+    </style>
+
+    <style name="ReelText.Meta">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/reel_text_secondary</item>
+    </style>
+
+    <style name="ReelText.Rating">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="ReelText.Body">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textColor">@color/reel_text_secondary</item>
+    </style>
+
+    <style name="ReelText.Chip">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="ReelText.Rail">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:shadowColor">#99000000</item>
+        <item name="android:shadowRadius">4</item>
+    </style>
+
+    <style name="ReelText.Button">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/reel_on_accent</item>
+    </style>
+
+    <style name="ReelText.Badge">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/reel_accent</item>
+    </style>
+
+    <style name="ReelText.SheetTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+
+    <style name="ReelText.SheetSubtitle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/reel_text_secondary</item>
+    </style>
+
+    <style name="ReelText.RowTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="ReelText.RowSubtitle">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/reel_text_secondary</item>
+    </style>
+
+    <style name="ReelText.Caption">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/reel_text_tertiary</item>
+    </style>
+
+    <style name="ReelText.StateTitle">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">18sp</item>
+    </style>
+
+    <style name="ReelGlassButton">
+        <item name="android:background">@drawable/bg_reel_glass_circle</item>
+        <item name="android:padding">11dp</item>
+        <item name="android:scaleType">centerInside</item>
+    </style>
+
+    <style name="ReelRailButton" parent="ReelGlassButton">
+        <item name="android:padding">12dp</item>
+    </style>
+
+    <style name="ReelSheetDialog" parent="Theme.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="android:navigationBarColor">@color/reel_surface</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <style name="ReelActivityTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/reel_bg</item>
+        <item name="android:statusBarColor">@color/reel_bg</item>
+        <item name="android:navigationBarColor">@color/reel_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>

@@ -1,0 +1,82 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/player_settings_row"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:minHeight="62dp"
+	android:layout_marginTop="3dp"
+	android:layout_marginBottom="3dp"
+	android:background="@drawable/player_settings_row_selector"
+	android:gravity="center_vertical"
+	android:orientation="horizontal"
+	android:paddingStart="16dp"
+	android:paddingTop="11dp"
+	android:paddingEnd="14dp"
+	android:paddingBottom="11dp"
+	android:clickable="true">
+	<LinearLayout
+		android:id="@+id/linear14"
+		android:layout_width="0dp"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:layout_weight="1">
+		<TextView
+			android:id="@+id/player_settings_row_title"
+			android:focusable="false"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:textSize="15sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:maxLines="1"
+			android:ellipsize="end"
+			android:fontFamily="sans-serif-medium" />
+		<TextView
+			android:id="@+id/player_settings_row_subtitle"
+			android:focusable="false"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="3dp"
+			android:textColor="#8F948B"
+			android:textSize="11.5sp"
+			android:maxLines="2"
+			android:ellipsize="end"
+			android:fontFamily="sans-serif" />
+	</LinearLayout>
+	<TextView
+		android:id="@+id/player_settings_row_value"
+		android:focusable="false"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:textSize="12sp"
+		android:textStyle="bold"
+		android:textColor="#D5EA32"
+		android:layout_marginStart="12dp"
+		android:maxLines="1"
+		android:fontFamily="sans-serif-medium" />
+	<TextView
+		android:id="@+id/player_settings_row_check"
+		android:focusable="false"
+		android:layout_width="34dp"
+		android:layout_height="34dp"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="✓"
+		android:textSize="18sp"
+		android:textStyle="bold"
+		android:textColor="#D5EA32"
+		android:layout_marginStart="8dp"
+		android:visibility="gone" />
+	<TextView
+		android:id="@+id/player_settings_row_chevron"
+		android:focusable="false"
+		android:layout_width="32dp"
+		android:layout_height="34dp"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="›"
+		android:textSize="28sp"
+		android:textColor="#A8ACA4"
+		android:layout_marginStart="6dp"
+		android:visibility="gone" />
+</LinearLayout>

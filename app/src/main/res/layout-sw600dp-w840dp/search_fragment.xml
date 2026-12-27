@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/vscrollSearch"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/searchRoot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="56dp"
+            android:paddingEnd="56dp"
+            android:paddingTop="46dp"
+            android:paddingBottom="60dp">
+
+            <LinearLayout
+                android:id="@+id/searchHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/searchEyebrow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Streamix Search"
+                    android:textAllCaps="true"
+                    android:textColor="#E50914"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.14"
+                    android:focusable="false" />
+
+                <TextView
+                    android:id="@+id/searchPageTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Search"
+                    android:textColor="#FFFFFF"
+                    android:textSize="42sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-black"
+                    android:focusable="false" />
+
+                <TextView
+                    android:id="@+id/searchPageSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Find movies, TV trending titles and more."
+                    android:textColor="#B8B8B8"
+                    android:textSize="16sp"
+                    android:maxLines="2"
+                    android:ellipsize="end"
+                    android:focusable="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/searchInputCard"
+                android:layout_width="match_parent"
+                android:layout_height="72dp"
+                android:layout_marginTop="30dp"
+                android:background="@drawable/bg_tv_search_input_focus"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:nextFocusLeft="@+id/tvNavSearch">
+
+                <EditText
+                    android:id="@+id/edittext1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@android:color/transparent"
+                    android:hint="Search Movies, TV Shows And More..."
+                    android:singleLine="true"
+                    android:textColor="#FFFFFF"
+                    android:textColorHint="#BDBDBD"
+                    android:textSize="20sp"
+                    android:padding="8dp"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:selectAllOnFocus="false"
+                    android:cursorVisible="true" />
+
+                <ImageView
+                    android:id="@+id/searchInputIcon"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:src="@drawable/search"
+                    android:scaleType="centerInside"
+                    android:tint="#FFFFFF"
+                    android:focusable="false"
+                    android:contentDescription="SearchIcon" />
+
+                <TextView
+                    android:id="@+id/searchInputAction"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:text=""
+                    android:textSize="1sp"
+                    android:textColor="#00FFFFFF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/quickTrendSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="42dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/quickTrendTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Trending Searches"
+                    android:textColor="#FFFFFF"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+
+                <TextView
+                    android:id="@+id/quickTrendSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="5dp"
+                    android:text="Popular searches right now"
+                    android:textColor="#B8B8B8"
+                    android:textSize="14sp"
+                    android:focusable="false" />
+
+                <HorizontalScrollView
+                    android:id="@+id/quickTrendScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:scrollbars="none"
+                    android:overScrollMode="never"
+                    android:clipToPadding="false">
+
+                    <LinearLayout
+                        android:id="@+id/quickTrendContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@+id/tvNavSearch"
+                            android:nextFocusRight="@id/quickTrendChip2">
+
+                            <TextView
+                                android:id="@+id/textview7"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview8"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Obsession"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/quickTrendChip1"
+                            android:nextFocusRight="@id/quickTrendChip3">
+
+                            <TextView
+                                android:id="@+id/textview9"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview10"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Mushoku Tensei"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/quickTrendChip2"
+                            android:nextFocusRight="@id/quickTrendChip4">
+
+                            <TextView
+                                android:id="@+id/textview11"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview12"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Avatar"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/quickTrendChip3"
+                            android:nextFocusRight="@id/quickTrendChip5">
+
+                            <TextView
+                                android:id="@+id/textview13"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview14"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Wednesday"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip5"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/quickTrendChip4"
+                            android:nextFocusRight="@id/quickTrendChip6">
+
+                            <TextView
+                                android:id="@+id/textview15"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview16"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="The Boys"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/quickTrendChip6"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:background="@drawable/bg_tv_search_chip_focus"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/quickTrendChip5">
+
+                            <TextView
+                                android:id="@+id/textview17"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="↗"
+                                android:textSize="22sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF" />
+
+                            <TextView
+                                android:id="@+id/textview18"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:text="Silo"
+                                android:textSize="16sp"
+                                android:textColor="#FFFFFF"
+                                android:maxLines="1" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </HorizontalScrollView>
+            </LinearLayout>
+
+            <FrameLayout
+                android:id="@+id/searchContentFrame"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="42dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerview1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipToPadding="false"
+                    android:clipChildren="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:focusable="false"
+                    android:focusableInTouchMode="false"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:paddingBottom="40dp"
+                    android:visibility="invisible"
+                    android:alpha="0"
+                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                    tools:listitem="@layout/item_movie_row" />
+
+                <LinearLayout
+                    android:id="@+id/searchSkeletonContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible"
+                    android:alpha="1"
+                    android:focusable="false"
+                    android:clickable="false">
+
+                    <LinearLayout
+                        android:id="@+id/linear94"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingBottom="24dp">
+
+                        <View
+                            android:id="@+id/view95"
+                            android:layout_width="250dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_skeleton_round" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/hscroll15"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:scrollbars="none"
+                            android:overScrollMode="never"
+                            android:fillViewport="false"
+                            android:focusable="false">
+
+                            <LinearLayout
+                                android:id="@+id/linear96"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view97"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view98"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:layout_marginStart="@dimen/poster_margin_end"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view99"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:layout_marginStart="@dimen/poster_margin_end"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view100"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:layout_marginStart="@dimen/poster_margin_end"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+                            </LinearLayout>
+                        </HorizontalScrollView>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/linear101"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="30dp">
+
+                        <View
+                            android:id="@+id/view102"
+                            android:layout_width="280dp"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_skeleton_round" />
+
+                        <HorizontalScrollView
+                            android:id="@+id/hscroll16"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:scrollbars="none"
+                            android:overScrollMode="never"
+                            android:fillViewport="false"
+                            android:focusable="false">
+
+                            <LinearLayout
+                                android:id="@+id/linear103"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="horizontal">
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view104"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view105"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:layout_marginStart="@dimen/poster_margin_end"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view106"
+                                    android:layout_width="@dimen/poster_width"
+                                    android:layout_height="@dimen/poster_height"
+                                    android:layout_marginStart="@dimen/poster_margin_end"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true"
+                                    android:focusable="false" />
+                            </LinearLayout>
+                        </HorizontalScrollView>
+                    </LinearLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/trendingMoviesSection"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/trendingMoviesTitle"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/trendingMoviesSubtitle"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:textSize="12sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/trendingMoviesRecyclerView"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/trendingShowsSection"
+                android:layout_width="1dp"
+                android:layout_height="1dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/trendingShowsTitle"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/trendingShowsSubtitle"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp"
+                    android:textSize="12sp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/trendingShowsRecyclerView"
+                    android:layout_width="1dp"
+                    android:layout_height="1dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

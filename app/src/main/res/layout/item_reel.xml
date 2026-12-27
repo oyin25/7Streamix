@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/reel_bg">
+
+    <ImageView
+        android:id="@+id/reel_poster"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/reel_poster_dim" />
+
+    <androidx.media3.ui.PlayerView
+        android:id="@+id/reel_player"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0"
+        app:resize_mode="fit"
+        app:shutter_background_color="@android:color/transparent"
+        app:show_buffering="never"
+        app:surface_type="texture_view"
+        app:use_controller="false" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="400dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_reel_scrim_bottom" />
+
+    <ImageView
+        android:id="@+id/reel_pause_indicator"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:layout_gravity="center"
+        android:alpha="0"
+        android:background="@drawable/bg_reel_glass_flat"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:padding="22dp"
+        android:src="@drawable/ic_reel_play" />
+
+    <ImageView
+        android:id="@+id/reel_like_burst"
+        android:layout_width="104dp"
+        android:layout_height="104dp"
+        android:layout_gravity="center"
+        android:alpha="0"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_reel_heart_filled" />
+
+    <ProgressBar
+        android:id="@+id/reel_buffering"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:indeterminateTint="@color/reel_accent"
+        android:visibility="gone" />
+
+    <!-- Receives only taps on the trailer area. Action buttons are declared after it,
+         so they remain the top touch targets. -->
+    <View
+        android:id="@+id/reel_gesture_surface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <LinearLayout
+        android:id="@+id/reel_rail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="@dimen/reel_rail_margin_end"
+        android:layout_marginBottom="@dimen/reel_info_bottom"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <ImageButton
+            android:id="@+id/reel_btn_like"
+            style="@style/ReelRailButton"
+            android:layout_width="@dimen/reel_rail_button"
+            android:layout_height="@dimen/reel_rail_button"
+            android:contentDescription="@string/reels_like"
+            android:src="@drawable/ic_reel_heart" />
+
+        <TextView
+            android:id="@+id/reel_like_count"
+            style="@style/ReelText.Rail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" />
+
+        <ImageButton
+            android:id="@+id/reel_btn_save"
+            style="@style/ReelRailButton"
+            android:layout_width="@dimen/reel_rail_button"
+            android:layout_height="@dimen/reel_rail_button"
+            android:layout_marginTop="18dp"
+            android:contentDescription="@string/reels_save"
+            android:src="@drawable/ic_reel_bookmark" />
+
+        <TextView
+            android:id="@+id/reel_save_label"
+            style="@style/ReelText.Rail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/reels_save" />
+
+        <ImageButton
+            android:id="@+id/reel_btn_share"
+            style="@style/ReelRailButton"
+            android:layout_width="@dimen/reel_rail_button"
+            android:layout_height="@dimen/reel_rail_button"
+            android:layout_marginTop="18dp"
+            android:contentDescription="@string/reels_share"
+            android:src="@drawable/ic_reel_share" />
+
+        <TextView
+            style="@style/ReelText.Rail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="@string/reels_share" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/reel_info"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/reel_margin_h"
+        android:paddingEnd="@dimen/reel_info_end"
+        android:paddingBottom="@dimen/reel_info_bottom">
+
+        <LinearLayout
+            android:id="@+id/reel_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+
+        <TextView
+            android:id="@+id/reel_title"
+            style="@style/ReelText.Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:maxLines="2" />
+
+        <LinearLayout
+            android:id="@+id/reel_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:divider="@drawable/divider_reel_gap"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:id="@+id/reel_rating_group"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_reel_star" />
+
+                <TextView
+                    android:id="@+id/reel_rating"
+                    style="@style/ReelText.Rating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/reel_year"
+                style="@style/ReelText.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/reel_runtime"
+                style="@style/ReelText.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <TextView
+                android:id="@+id/reel_age"
+                style="@style/ReelText.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_reel_age_badge"
+                android:paddingStart="6dp"
+                android:paddingTop="2dp"
+                android:paddingEnd="6dp"
+                android:paddingBottom="2dp"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/reel_overview"
+            style="@style/ReelText.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:ellipsize="end"
+            android:maxLines="2" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/reel_btn_watch"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/reel_cta_height"
+                android:background="@drawable/bg_reel_cta"
+                android:clickable="true"
+                android:contentDescription="@string/reels_watch_now"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="24dp">
+
+                <ImageView
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_reel_play"
+                    android:tint="@color/reel_on_accent" />
+
+                <TextView
+                    style="@style/ReelText.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/reels_watch_now" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/reel_btn_details"
+                style="@style/ReelGlassButton"
+                android:layout_width="@dimen/reel_cta_height"
+                android:layout_height="@dimen/reel_cta_height"
+                android:layout_marginStart="10dp"
+                android:contentDescription="@string/reels_details"
+                android:padding="14dp"
+                android:src="@drawable/ic_reel_info" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

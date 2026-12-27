@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Left-to-right scrim behind the TV "You're watching" pause overlay. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="0"
+        android:centerX="0.55"
+        android:startColor="@color/player_scrim_dark"
+        android:centerColor="@color/player_scrim_mid"
+        android:endColor="@color/player_scrim_clear" />
+</shape>

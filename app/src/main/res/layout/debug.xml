@@ -1,0 +1,276 @@
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#07070A">
+	<ScrollView
+		android:id="@+id/debugScroll"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="true"
+		android:overScrollMode="never"
+		android:scrollbars="none">
+		<LinearLayout
+			android:id="@+id/debugOuter"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="30dp"
+			android:paddingBottom="34dp"
+			android:gravity="center_horizontal"
+			android:orientation="vertical"
+			android:minHeight="640dp"
+			android:paddingStart="20dp"
+			android:paddingEnd="20dp">
+			<LinearLayout
+				android:id="@+id/debugContent"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:gravity="center_horizontal"
+				android:orientation="vertical">
+				<FrameLayout
+					android:id="@+id/debugStatusIconShell"
+					android:layout_width="72dp"
+					android:layout_height="72dp"
+					android:background="@drawable/bg_debug_icon_shell">
+					<ImageView
+						android:id="@+id/debugStatusIcon"
+						android:layout_width="32dp"
+						android:layout_height="32dp"
+						android:src="@drawable/ic_debug_warning"
+						android:scaleType="fitCenter"
+						android:layout_gravity="center_horizontal|center_vertical"
+						android:contentDescription="Streamixerror"
+						app:tint="#D5EA32" />
+				</FrameLayout>
+				<TextView
+					android:id="@+id/debugTitle"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="20dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="Something went wrong"
+					android:textSize="25sp"
+					android:textStyle="bold"
+					android:textColor="#FFFFFF" />
+				<TextView
+					android:id="@+id/debugSubtitle"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="7dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="Streamix saved the technical details so you can report the problem without reading a wall of error text."
+					android:textSize="13sp"
+					android:textColor="#8B8B94"
+					android:lineSpacingExtra="2dp" />
+				<LinearLayout
+					android:id="@+id/debugInfoCard"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="22dp"
+					android:padding="17dp"
+					android:background="@drawable/bg_debug_card"
+					android:orientation="vertical">
+					<TextView
+						android:id="@+id/debugInfoLabel"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="ERROR REPORT"
+						android:textSize="10sp"
+						android:textStyle="bold"
+						android:textColor="#777780" />
+					<LinearLayout
+						android:id="@+id/debugInfoRow"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="10dp"
+						android:gravity="center_vertical"
+						android:orientation="horizontal">
+						<TextView
+							android:id="@+id/debugReportId"
+							android:layout_width="wrap_content"
+							android:layout_height="36dp"
+							android:background="@drawable/bg_debug_report_chip"
+							android:gravity="center_horizontal|center_vertical"
+							android:text="SX-00000000"
+							android:textSize="12sp"
+							android:textStyle="bold"
+							android:textColor="#D5EA32"
+							android:paddingStart="12dp"
+							android:paddingEnd="12dp" />
+						<TextView
+							android:id="@+id/debugErrorType"
+							android:layout_width="0dp"
+							android:layout_height="wrap_content"
+							android:text="Application error"
+							android:textSize="12sp"
+							android:textColor="#B7B7BD"
+							android:layout_weight="1"
+							android:gravity="end|center_vertical"
+							android:layout_marginStart="12dp"
+							android:ellipsize="end"
+							android:maxLines="1" />
+					</LinearLayout>
+				</LinearLayout>
+				<TextView
+					android:id="@+id/debugQrTitle"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="24dp"
+					android:text="Scan the report"
+					android:textSize="17sp"
+					android:textStyle="bold"
+					android:textColor="#FFFFFF" />
+				<TextView
+					android:id="@+id/debugQrSubtitle"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="4dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="The QR contains the diagnostic report. Tap it on this device to copy the complete error."
+					android:textSize="12sp"
+					android:textColor="#7E7E87" />
+				<FrameLayout
+					android:id="@+id/debugQrFrame"
+					android:layout_width="252dp"
+					android:layout_height="252dp"
+					android:layout_marginTop="16dp"
+					android:padding="12dp"
+					android:background="@drawable/bg_debug_qr_frame"
+					android:focusable="true"
+					android:foreground="?android:attr/selectableItemBackgroundBorderless">
+					<ImageView
+						android:id="@+id/debugQrImage"
+						android:layout_width="match_parent"
+						android:layout_height="match_parent"
+						android:src="@drawable/streamix_overlay_2"
+						android:scaleType="fitCenter"
+						android:layout_gravity="center_horizontal|center_vertical"
+						android:adjustViewBounds="true"
+						android:contentDescription="StreamixerrorQRcode" />
+				</FrameLayout>
+				<LinearLayout
+					android:id="@+id/debugCopyHint"
+					android:layout_width="wrap_content"
+					android:layout_height="40dp"
+					android:layout_marginTop="10dp"
+					android:background="@drawable/bg_debug_copy_hint"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="horizontal"
+					android:focusable="true"
+					android:paddingStart="13dp"
+					android:paddingEnd="13dp">
+					<ImageView
+						android:id="@+id/debugCopyIcon"
+						android:layout_width="17dp"
+						android:layout_height="17dp"
+						android:src="@drawable/ic_debug_copy"
+						android:scaleType="fitCenter"
+						android:contentDescription="Copyreport"
+						app:tint="#C8C8CE" />
+					<TextView
+						android:id="@+id/debugCopyText"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="Tap to copy full report"
+						android:textSize="12sp"
+						android:textColor="#C8C8CE"
+						android:layout_marginStart="7dp" />
+				</LinearLayout>
+				<TextView
+					android:id="@+id/debugActionStatus"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="12dp"
+					android:paddingTop="8dp"
+					android:paddingBottom="8dp"
+					android:background="@drawable/bg_debug_status_pill"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="Full error report copied."
+					android:textColor="#E8E8EA"
+					android:textSize="11.5sp"
+					android:maxLines="2"
+					android:paddingStart="14dp"
+					android:paddingEnd="14dp"
+					android:visibility="gone" />
+				<LinearLayout
+					android:id="@+id/debugActions"
+					android:layout_width="match_parent"
+					android:layout_height="54dp"
+					android:layout_marginTop="22dp"
+					android:orientation="horizontal">
+					<LinearLayout
+						android:id="@+id/debugHomeButton"
+						android:layout_width="0dp"
+						android:layout_height="54dp"
+						android:background="@drawable/bg_debug_secondary_button"
+						android:gravity="center_horizontal|center_vertical"
+						android:orientation="horizontal"
+						android:layout_weight="1"
+						android:focusable="true"
+						android:paddingStart="12dp"
+						android:paddingEnd="12dp">
+						<ImageView
+							android:id="@+id/debugHomeIcon"
+							android:layout_width="20dp"
+							android:layout_height="20dp"
+							android:src="@drawable/ic_debug_home"
+							android:scaleType="fitCenter"
+							android:contentDescription="BacktoHome"
+							app:tint="#FFFFFF" />
+						<TextView
+							android:id="@+id/debugHomeText"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="Back to Home"
+							android:textSize="13sp"
+							android:textStyle="bold"
+							android:textColor="#FFFFFF"
+							android:layout_marginStart="8dp" />
+					</LinearLayout>
+					<LinearLayout
+						android:id="@+id/debugSendButton"
+						android:layout_width="0dp"
+						android:layout_height="54dp"
+						android:background="@drawable/bg_debug_primary_button"
+						android:gravity="center_horizontal|center_vertical"
+						android:orientation="horizontal"
+						android:layout_weight="1"
+						android:layout_marginStart="10dp"
+						android:focusable="true"
+						android:paddingStart="12dp"
+						android:paddingEnd="12dp">
+						<ImageView
+							android:id="@+id/debugSendIcon"
+							android:layout_width="20dp"
+							android:layout_height="20dp"
+							android:src="@drawable/ic_debug_send"
+							android:scaleType="fitCenter"
+							android:contentDescription="Sendreport"
+							app:tint="#111207" />
+						<TextView
+							android:id="@+id/debugSendText"
+							android:layout_width="wrap_content"
+							android:layout_height="wrap_content"
+							android:text="Send Report"
+							android:textSize="13sp"
+							android:textStyle="bold"
+							android:textColor="#111207"
+							android:layout_marginStart="8dp" />
+					</LinearLayout>
+				</LinearLayout>
+				<TextView
+					android:id="@+id/debugPrivacyNote"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="14dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:text="Nothing is sent automatically. You choose when and where the report is shared."
+					android:textColor="#66666F"
+					android:textSize="10.5sp"
+					android:lineSpacingExtra="2dp" />
+			</LinearLayout>
+		</LinearLayout>
+	</ScrollView>
+</FrameLayout>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mobile profile chooser: cinematic hero + "dome" profile sheet.
+
+  Layer order (back to front)
+    1. profile_hero_container   full-screen artwork (crossfading front/back) + a light top scrim
+    2. profile_body_surface     static colour strip behind the navigation bar
+    3. sx_profile_foreground    header + scrolling content
+         profile_hero_blend       hero zone: art fades into the sky; headline, rank line, title
+         profile_dome_sheet       the arch + the profile grid (background = StreamixProfileDomeDrawable)
+
+  Why the dome lives INSIDE the scrolling content: it moves with the grid on small screens and
+  large font sizes, so the tiles can never drift away from the arch they sit on.
+
+  Every id from the previous layout is kept (including the hidden subtitle / footer).
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_scroll_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/sx_profile_canvas"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <FrameLayout
+        android:id="@+id/profile_page_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <!-- 1 ── Hero artwork ─────────────────────────────────────────────────────────────── -->
+        <FrameLayout
+            android:id="@+id/profile_hero_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/sx_profile_backdrop_fallback">
+
+            <ImageView
+                android:id="@+id/img_hero_art"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <ImageView
+                android:id="@+id/img_hero_art_next"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0"
+                android:contentDescription="@null"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop" />
+
+            <!-- Top-only shade for status bar legibility. The bottom fade is the hero zone's. -->
+            <View
+                android:id="@+id/profile_hero_scrim"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/sx_dome_scrim_top"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <!-- 2 ── Strip under the navigation bar (colour = bottom of the dome gradient) ─────── -->
+        <View
+            android:id="@+id/profile_body_surface"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_gravity="bottom"
+            android:background="@color/sx_profile_canvas"
+            android:importantForAccessibility="no" />
+
+        <!-- 3 ── Foreground ───────────────────────────────────────────────────────────────── -->
+        <!-- No side padding on purpose: the dome must be full-bleed. The 40dp gutter lives on
+             the dome sheet instead (the grid width is measured from the sheet in Java). -->
+        <LinearLayout
+            android:id="@+id/sx_profile_foreground"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="vertical">
+
+            <!-- Header collapses to 0dp unless the back button is shown (result-only mode). -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false">
+
+                <!-- Brand wordmark: hidden to match the reference exactly.
+                     Set visibility="visible" to bring it back. -->
+                <ImageView
+                    android:layout_width="124dp"
+                    android:layout_height="40dp"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="12dp"
+                    android:contentDescription="@string/sx_profile_brand"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/sx_profile_wordmark"
+                    android:visibility="gone" />
+
+                <ImageButton
+                    android:id="@+id/sx_profile_back"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/sx_profile_quiet_button"
+                    android:contentDescription="@string/sx_profile_back_label"
+                    android:focusable="true"
+                    android:padding="12dp"
+                    android:src="@drawable/sx_profile_back"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/sx_profile_content_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:descendantFocusability="afterDescendants"
+                android:fillViewport="true"
+                android:focusable="false"
+                android:overScrollMode="never"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/sx_profile_content"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:orientation="vertical">
+
+                    <!-- HERO ZONE.
+                         0dp + weight: takes all the height the sheet does not need, so the sheet
+                         is pinned to the bottom and nothing above it can push it around.
+                         Its background (set in Java) fades the artwork into the sky colour and
+                         is fully opaque exactly where the dome sheet starts. -->
+                    <LinearLayout
+                        android:id="@+id/profile_hero_blend"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal|bottom"
+                        android:orientation="vertical">
+
+                        <!-- Title of the current artwork. Text only: no logo art is available
+                             from the data source. Starts invisible; Java fades it in. -->
+                        <TextView
+                            android:id="@+id/txt_hero_headline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:alpha="0"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:importantForAccessibility="no"
+                            android:includeFontPadding="false"
+                            android:maxLines="2"
+                            android:paddingStart="32dp"
+                            android:paddingEnd="32dp"
+                            android:shadowColor="#99000000"
+                            android:shadowDx="0"
+                            android:shadowDy="2"
+                            android:shadowRadius="8"
+                            android:textColor="@android:color/white"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+
+                        <!-- Rank line, e.g. "#3 in Trending TV Shows". The badge is a compound
+                             drawable so it fades together with the text. -->
+                        <TextView
+                            android:id="@+id/txt_hero_eyebrow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="13dp"
+                            android:alpha="0"
+                            android:drawablePadding="12dp"
+                            android:drawableStart="@drawable/sx_dome_rank_badge"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center_vertical"
+                            android:importantForAccessibility="no"
+                            android:includeFontPadding="false"
+                            android:maxLines="1"
+                            android:minHeight="20dp"
+                            android:textColor="@android:color/white"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txt_choose_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="45dp"
+                            android:layout_marginBottom="11dp"
+                            android:accessibilityHeading="true"
+                            android:fontFamily="sans-serif"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="@string/sx_dome_choose_title"
+                            android:textColor="@color/sx_dome_title"
+                            android:textSize="14sp" />
+
+                        <!-- Kept (hidden) because other code may look these ids up. -->
+                        <TextView
+                            android:id="@+id/sx_profile_subtitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/sx_profile_subtitle"
+                            android:textColor="@color/sx_profile_muted"
+                            android:textSize="14sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <!-- DOME SHEET.
+                         Top edge = top of the first tile row; the arch apex is drawn 16dp below
+                         that (StreamixProfileDomeDrawable), so the tiles straddle the arch.
+                         minHeight reserves two rows so the arch does not jump when the profiles
+                         arrive from the network. -->
+                    <LinearLayout
+                        android:id="@+id/profile_dome_sheet"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_horizontal"
+                        android:minHeight="242dp"
+                        android:orientation="vertical"
+                        android:paddingStart="40dp"
+                        android:paddingEnd="40dp">
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rv_profiles"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clipChildren="false"
+                            android:clipToPadding="false"
+                            android:descendantFocusability="afterDescendants"
+                            android:focusable="false"
+                            android:nestedScrollingEnabled="false"
+                            android:overScrollMode="never"
+                            tools:listitem="@layout/sx_profile_item" />
+
+                        <TextView
+                            android:id="@+id/sx_profile_footer"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="@string/sx_profile_footer"
+                            android:textColor="@color/sx_profile_subtle"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="live_page_h_padding">18dp</dimen>
+    <dimen name="live_section_gap">28dp</dimen>
+    <dimen name="live_card_radius">20dp</dimen>
+    <dimen name="live_chip_radius">18dp</dimen>
+    <dimen name="live_tv_page_h_padding">44dp</dimen>
+    <dimen name="live_tv_card_radius">18dp</dimen>
+</resources>

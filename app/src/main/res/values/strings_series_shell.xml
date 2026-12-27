@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="series_page_title">TV Series</string>
+    <string name="series_page_subtitle">Binge-worthy shows curated just for you</string>
+    <string name="series_chip_all">All Series</string>
+    <string name="series_chip_drama">Drama</string>
+    <string name="series_chip_comedy">Comedy</string>
+    <string name="series_chip_crime">Crime</string>
+    <string name="series_chip_scifi">Sci-Fi</string>
+    <string name="series_backdrop_content_description">Series page background artwork</string>
+</resources>

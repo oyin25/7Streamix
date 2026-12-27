@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_scroll_root"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/sx_profile_canvas" android:clipChildren="false" android:clipToPadding="false">
+    <FrameLayout android:id="@+id/profile_page_root"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:clipChildren="false" android:clipToPadding="false">
+        <FrameLayout android:id="@+id/profile_hero_container"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:background="@drawable/sx_profile_backdrop_fallback">
+            <ImageView android:id="@+id/img_hero_art" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:scaleType="centerCrop"
+                android:contentDescription="@null" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/img_hero_art_next" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:scaleType="centerCrop" android:alpha="0"
+                android:contentDescription="@null" android:importantForAccessibility="no" />
+            <View android:id="@+id/profile_hero_scrim" android:layout_width="match_parent"
+                android:layout_height="match_parent" android:background="@drawable/sx_profile_scrim"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+        <View android:id="@+id/profile_body_surface" android:layout_width="match_parent"
+            android:layout_height="44dp" android:layout_gravity="bottom"
+            android:background="@color/sx_profile_canvas" android:importantForAccessibility="no" />
+        <View android:id="@+id/profile_hero_blend" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:layout_gravity="bottom"
+            android:background="@drawable/sx_profile_blend" android:importantForAccessibility="no" />
+        <LinearLayout android:id="@+id/sx_profile_foreground"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false"
+            android:paddingStart="40dp"
+            android:paddingEnd="40dp">
+            <FrameLayout android:layout_width="match_parent" android:layout_height="64dp"
+                android:clipChildren="false" android:clipToPadding="false">
+                <ImageView android:layout_width="124dp" android:layout_height="40dp"
+                    android:layout_gravity="center" android:src="@drawable/sx_profile_wordmark"
+                    android:scaleType="fitCenter" android:contentDescription="@string/sx_profile_brand" />
+                <ImageButton android:id="@+id/sx_profile_back" android:layout_width="48dp"
+                    android:layout_height="48dp" android:layout_gravity="start|center_vertical"
+                    android:src="@drawable/sx_profile_back" android:padding="12dp"
+                    android:background="@drawable/sx_profile_quiet_button"
+                    android:contentDescription="@string/sx_profile_back_label"
+                    android:focusable="true" android:visibility="gone" />
+            </FrameLayout>
+            <androidx.core.widget.NestedScrollView android:id="@+id/sx_profile_content_scroll"
+                android:layout_width="match_parent" android:layout_height="0dp"
+                android:layout_weight="1" android:fillViewport="true" android:scrollbars="none"
+                android:overScrollMode="never" android:clipChildren="false" android:clipToPadding="false"
+                android:focusable="false" android:descendantFocusability="afterDescendants">
+                <LinearLayout android:id="@+id/sx_profile_content"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="24dp"
+                    android:clipChildren="false" android:clipToPadding="false">
+                    <TextView android:id="@+id/txt_choose_title"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="@string/sx_profile_choose_title" android:textColor="@color/sx_profile_text"
+                        android:textSize="32sp"
+                        android:gravity="center" android:fontFamily="sans-serif"
+                        android:includeFontPadding="false"
+                        android:accessibilityHeading="true" />
+                    <TextView android:id="@+id/sx_profile_subtitle"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp" android:gravity="center"
+                        android:text="@string/sx_profile_subtitle"
+                        android:textColor="@color/sx_profile_muted"
+                        android:textSize="14sp"
+                        android:lineSpacingExtra="3dp" android:includeFontPadding="false" />
+                    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_profiles"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="24dp"
+                        android:paddingTop="8dp" android:paddingBottom="8dp"
+                        android:clipToPadding="false" android:clipChildren="false"
+                        android:nestedScrollingEnabled="false" android:overScrollMode="never"
+                        android:focusable="false" android:descendantFocusability="afterDescendants"
+                        tools:listitem="@layout/sx_profile_item" />
+                    <TextView android:id="@+id/sx_profile_footer"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp" android:gravity="center"
+                        android:text="@string/sx_profile_footer" android:textColor="@color/sx_profile_subtle"
+                        android:textSize="12sp" android:lineSpacingExtra="3dp" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

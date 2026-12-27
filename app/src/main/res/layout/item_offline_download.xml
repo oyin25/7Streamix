@@ -1,0 +1,136 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/offlineDownloadRoot"
+	android:layout_width="match_parent"
+	android:layout_height="148dp"
+	android:layout_marginBottom="12dp"
+	android:background="@drawable/bg_button_info"
+	android:gravity="center_vertical"
+	android:orientation="horizontal"
+	android:padding="10dp"
+	android:clickable="true"
+	android:focusable="true">
+	<ImageView
+		android:id="@+id/offlineDownloadArtwork"
+		android:layout_width="132dp"
+		android:layout_height="92dp"
+		android:background="@drawable/bg_poster_card"
+		android:src="@drawable/streamix_overlay_1"
+		android:scaleType="centerCrop"
+		android:contentDescription="Downloadartwork"
+		android:focusable="false" />
+	<LinearLayout
+		android:id="@+id/linear2"
+		android:layout_width="0dp"
+		android:layout_height="match_parent"
+		android:gravity="center_vertical"
+		android:orientation="vertical"
+		android:layout_weight="1"
+		android:layout_marginStart="12dp">
+		<TextView
+			android:id="@+id/offlineDownloadTitle"
+			android:focusable="false"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:text="Avatar"
+			android:textSize="15sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:maxLines="1"
+			android:ellipsize="end" />
+		<TextView
+			android:id="@+id/offlineDownloadEpisode"
+			android:focusable="false"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="3dp"
+			android:text="S1 E4 • Episode title"
+			android:textSize="11sp"
+			android:textColor="#C5C5C5"
+			android:maxLines="1"
+			android:ellipsize="end"
+			android:visibility="gone" />
+		<TextView
+			android:id="@+id/offlineDownloadMeta"
+			android:focusable="false"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="4dp"
+			android:text="1080p • 2.0 GB"
+			android:textSize="11sp"
+			android:textColor="#8F8F8F"
+			android:maxLines="1"
+			android:ellipsize="end" />
+		<TextView
+			android:id="@+id/offlineDownloadStatus"
+			android:focusable="false"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="5dp"
+			android:text="DOWNLOADING"
+			android:textSize="9sp"
+			android:textStyle="bold"
+			android:textColor="#D5EA32"
+			android:letterSpacing="0.06" />
+		<LinearLayout
+			android:id="@+id/offlineDownloadProgressBlock"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="6dp"
+			android:orientation="vertical"
+			android:visibility="gone">
+			<ProgressBar
+				android:id="@+id/offlineDownloadProgressBar"
+				android:focusable="false"
+				android:layout_width="match_parent"
+				android:layout_height="3dp"
+				android:indeterminate="false"
+				style="?android:progressBarStyleHorizontal"
+				android:progressTint="#D5EA32"
+				android:progressBackgroundTint="#343434" />
+			<TextView
+				android:id="@+id/offlineDownloadProgressText"
+				android:focusable="false"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="4dp"
+				android:text="2% • 4.7 MB / 237 MB"
+				android:textSize="9sp"
+				android:textColor="#A8A8A8"
+				android:maxLines="1"
+				android:ellipsize="end" />
+		</LinearLayout>
+	</LinearLayout>
+	<LinearLayout
+		android:id="@+id/offlineDownloadAction"
+		android:layout_width="58dp"
+		android:layout_height="match_parent"
+		android:gravity="center_horizontal|center_vertical"
+		android:orientation="vertical"
+		android:focusable="false">
+		<ImageView
+			android:id="@+id/offlineDownloadActionIcon"
+			android:focusable="false"
+			android:layout_width="34dp"
+			android:layout_height="34dp"
+			android:padding="9dp"
+			android:background="@drawable/bg_button_info"
+			android:src="@drawable/ic_download_streamix"
+			android:scaleType="centerInside"
+			android:contentDescription="Downloadaction"
+			app:tint="@android:color/white" />
+		<TextView
+			android:id="@+id/offlineDownloadActionText"
+			android:focusable="false"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="5dp"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="Manage"
+			android:textSize="8sp"
+			android:textColor="#A8A8A8"
+			android:maxLines="2" />
+	</LinearLayout>
+</LinearLayout>

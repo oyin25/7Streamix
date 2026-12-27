@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Light shade at the very top only (status bar legibility). Fully transparent from 14% down. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#00000000"
+        android:centerY="0.14"
+        android:endColor="#00000000"
+        android:startColor="#66000000" />
+</shape>

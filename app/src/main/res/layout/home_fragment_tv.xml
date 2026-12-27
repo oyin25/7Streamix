@@ -1,0 +1,741 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/streamix_tv_background"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+    <!-- Immersive hero -->
+    <FrameLayout
+        android:id="@+id/frame_layout11"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/streamix_tv_hero_height">
+        <org.mayweb.streamix.SkeletonShimmerView
+            android:id="@+id/homeHeroImageSkeleton"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:focusable="false"
+            android:clickable="false" />
+        <ImageView
+            android:id="@+id/heroImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000000"
+            android:scaleType="centerCrop"
+            android:focusable="false"
+            android:contentDescription="@string/tv_hero_backdrop_description" />
+        <androidx.media3.ui.PlayerView
+        	android:id="@+id/heroTrailerPlayerView"
+        	android:layout_width="match_parent"
+        	android:layout_height="match_parent"
+        	android:alpha="0"
+        	android:background="@android:color/transparent"
+        	android:clickable="false"
+        	android:focusable="false"
+        	android:importantForAccessibility="no"
+        	app:resize_mode="zoom"
+        	app:surface_type="texture_view"
+        	app:use_controller="false" />
+        <!--
+            REDESIGN: this used to stretch full-width, which spread the darkness so
+            thin it barely read against bright art AND fought the poster rail below.
+            Now it's a fixed-width cinema scrim anchored to the start edge — dark
+            where the copy lives, fully clear past it so the artwork reads at full
+            strength on the right. That's what creates the "image shifted right"
+            read without ever touching the source image itself.
+        -->
+        <View
+            android:id="@+id/view12"
+            android:layout_width="@dimen/streamix_tv_hero_scrim_width"
+            android:layout_height="match_parent"
+            android:layout_gravity="start"
+            android:background="@drawable/tv_home_hero_scrim"
+            android:importantForAccessibility="no" />
+        <!-- Provider rail stays high and unobtrusive. -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/providerRailRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_gravity="top"
+            android:layout_marginTop="24dp"
+            android:paddingStart="@dimen/streamix_tv_content_horizontal"
+            android:paddingTop="6dp"
+            android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+            android:paddingBottom="6dp"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:scrollbars="none"
+            android:focusable="false"
+            android:descendantFocusability="afterDescendants" />
+        <!--
+            REDESIGN: height is now a dimen (was a hardcoded 210dp literal) so it can
+            be tuned in one place, and the gradient itself (tv_home_bottom_fade.xml)
+            resolves to the exact @color/streamix_tv_background at its last stop —
+            guaranteed pixel-match with the scrollable area beneath it.
+        -->
+        <View
+            android:id="@+id/heroBottomFade"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/streamix_tv_hero_bottom_fade_height"
+            android:layout_gravity="bottom"
+            android:background="@drawable/tv_home_bottom_fade"
+            android:importantForAccessibility="no" />
+        <!-- Hero copy: compact enough to preserve artwork, large enough for 10-foot use. -->
+        <LinearLayout
+            android:id="@+id/linear13"
+            android:layout_width="@dimen/streamix_tv_hero_content_width"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+            android:layout_marginBottom="@dimen/streamix_tv_hero_content_bottom"
+            android:orientation="vertical">
+            <ImageView
+                android:id="@+id/heroLogo"
+                android:layout_width="match_parent"
+                android:layout_height="92dp"
+                android:layout_marginEnd="120dp"
+                android:scaleType="fitStart"
+                android:adjustViewBounds="false"
+                android:visibility="gone"
+                android:alpha="1"
+                android:focusable="false"
+                android:clickable="false" />
+            <TextView
+                android:id="@+id/heroTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/tv_placeholder_title"
+                android:textColor="@color/streamix_tv_text_primary"
+                android:textSize="@dimen/streamix_tv_hero_title_size"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif"
+                android:maxLines="2"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:includeFontPadding="false"
+                android:shadowColor="#B0000000"
+                android:shadowDx="0"
+                android:shadowDy="2"
+                android:shadowRadius="8" />
+            <LinearLayout
+                android:id="@+id/heroMetaRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="13dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView
+                    android:id="@+id/heroYear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tv_placeholder_year"
+                    android:textColor="@color/streamix_tv_text_secondary"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+                <TextView
+                    android:id="@+id/heroMetaSeparatorOne"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/tv_meta_separator"
+                    android:textColor="@color/streamix_tv_text_tertiary"
+                    android:textSize="14sp"
+                    android:focusable="false" />
+                <TextView
+                    android:id="@+id/heroRating"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/tv_hero_meta_chip"
+                    android:paddingStart="9dp"
+                    android:paddingTop="4dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="4dp"
+                    android:text="@string/tv_placeholder_rating"
+                    android:textColor="@color/streamix_tv_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+                <TextView
+                    android:id="@+id/heroMetaSeparatorTwo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:text="@string/tv_meta_separator"
+                    android:textColor="@color/streamix_tv_text_tertiary"
+                    android:textSize="14sp"
+                    android:focusable="false" />
+                <TextView
+                    android:id="@+id/heroGenre"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxWidth="250dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:text="@string/tv_placeholder_genre"
+                    android:textColor="@color/streamix_tv_text_secondary"
+                    android:textSize="15sp"
+                    android:focusable="false" />
+            </LinearLayout>
+            <TextView
+                android:id="@+id/heroDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
+                android:text="@string/tv_placeholder_description"
+                android:textColor="@color/streamix_tv_text_secondary"
+                android:textSize="@dimen/streamix_tv_hero_description_size"
+                android:lineSpacingExtra="3dp"
+                android:maxLines="3"
+                android:ellipsize="end"
+                android:focusable="false"
+                android:shadowColor="#99000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="4" />
+            <!--
+                IMPORTANT: this was GONE in your current TV XML.
+                It is now visible so Play / My List / Details can actually render.
+            -->
+            <LinearLayout
+                android:id="@+id/linear14"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="visible">
+                <!-- PLAY -->
+                <LinearLayout
+                    android:id="@+id/btnPlay"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/tv_hero_action_primary_selector"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="false"
+                    android:contentDescription="@string/tv_watch_content_description"
+                    android:nextFocusRight="@id/btnAddWatchList">
+                    <ImageView
+                        android:id="@+id/imageview3"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:src="@drawable/ic_tv_play"
+                        android:scaleType="centerInside"
+                        android:focusable="false"
+                        android:clickable="false"
+                        app:tint="#111111" />
+                    <TextView
+                        android:id="@+id/textview3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/tv_watch"
+                        android:textColor="@color/streamix_tv_button_primary_content"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        android:focusable="false"
+                        android:clickable="false" />
+                </LinearLayout>
+                <!-- WATCHLIST -->
+                <LinearLayout
+                    android:id="@+id/btnAddWatchList"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/tv_hero_action_secondary_selector"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="false"
+                    android:nextFocusLeft="@id/btnPlay"
+                    android:nextFocusRight="@id/btnMoreInfo">
+                    <ImageView
+                        android:id="@+id/imageview6"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_bookmark_outline"
+                        android:scaleType="centerInside"
+                        android:focusable="false"
+                        android:clickable="false"
+                        app:tint="#FFFFFF" />
+                    <TextView
+                        android:id="@+id/textview33"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/streamix_tv_my_list"
+                        android:textColor="@color/streamix_tv_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        android:focusable="false"
+                        android:clickable="false" />
+                </LinearLayout>
+                <!-- DETAILS -->
+                <LinearLayout
+                    android:id="@+id/btnMoreInfo"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:background="@drawable/tv_hero_action_secondary_selector"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="false"
+                    android:contentDescription="@string/tv_more_info_content_description"
+                    android:nextFocusLeft="@id/btnAddWatchList">
+                    <ImageView
+                        android:id="@+id/imageview4"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_tv_info"
+                        android:scaleType="centerInside"
+                        android:focusable="false"
+                        android:clickable="false"
+                        app:tint="#FFFFFF" />
+                    <TextView
+                        android:id="@+id/textview4"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/streamix_tv_details"
+                        android:textColor="@color/streamix_tv_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:visibility="gone"
+                        android:focusable="false"
+                        android:clickable="false" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+    <!-- Scrollable rails -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/vscroll2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+        <LinearLayout
+            android:id="@+id/linear8"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:orientation="vertical">
+            <!--
+                REDESIGN: negative bottom margin pulls whichever section renders
+                first up into the tail of heroBottomFade. Because vscroll2 is drawn
+                after (on top of) frame_layout11, the row's posters physically sit
+                over the fade instead of starting the instant it ends — that overlap
+                is what removes the seam, not just a better gradient curve.
+                Tune this against streamix_tv_hero_content_bottom + your button row
+                height so posters never creep up over Play / My List / Details.
+            -->
+            <Space
+                android:id="@+id/tvHeroScrollSpacer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/streamix_tv_hero_height"
+                android:layout_marginBottom="@dimen/streamix_tv_hero_row_overlap"
+                android:focusable="false" />
+            <LinearLayout
+                android:id="@+id/continueWatchingSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/streamix_tv_first_row_top"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/continueWatchingTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/tv_continue_watching"
+                    android:textColor="@color/streamix_tv_text_primary"
+                    android:textSize="@dimen/streamix_tv_section_title_size"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/continueWatchingRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/tv_row_height"
+                    android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                    android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:focusable="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    tools:listitem="@layout/item_continue_watching" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/topNigeriaMoviesSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/streamix_tv_row_spacing"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/topNigeriaMoviesTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/tv_top_movies_nigeria"
+                    android:textColor="@color/streamix_tv_text_primary"
+                    android:textSize="@dimen/streamix_tv_section_title_size"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/topNigeriaMoviesRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/tv_row_height"
+                    android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                    android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:focusable="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    tools:listitem="@layout/item_top_rank_movie" />
+            </LinearLayout>
+            <LinearLayout
+                android:id="@+id/topTvShowsTodaySection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/streamix_tv_row_spacing"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <TextView
+                    android:id="@+id/topTvShowsTodayTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+                    android:layout_marginBottom="12dp"
+                    android:text="@string/tv_top_shows_today"
+                    android:textColor="@color/streamix_tv_text_primary"
+                    android:textSize="@dimen/streamix_tv_section_title_size"
+                    android:textStyle="bold"
+                    android:focusable="false" />
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/topTvShowsTodayRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/tv_row_height"
+                    android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                    android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:focusable="false"
+                    android:descendantFocusability="afterDescendants"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    tools:listitem="@layout/item_top_rank_movie" />
+            </LinearLayout>
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/genreRowsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/streamix_tv_row_spacing"
+                android:layout_marginBottom="@dimen/streamix_tv_row_spacing"
+                android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+                android:paddingBottom="32dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:focusable="false"
+                android:descendantFocusability="afterDescendants"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                tools:listitem="@layout/item_movie_row" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <!-- Skeleton preserves all existing binding IDs and mirrors the new spacing. -->
+    <FrameLayout
+        android:id="@+id/homeSkeletonOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/streamix_tv_background"
+        android:visibility="visible"
+        android:alpha="1"
+        android:focusable="false"
+        android:clickable="false">
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/vscroll3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/streamix_tv_background"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:scrollbars="none"
+            android:overScrollMode="never">
+            <LinearLayout
+                android:id="@+id/linear32"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+                <FrameLayout
+                    android:id="@+id/frame_layout33"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/streamix_tv_hero_height">
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view34"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.78"
+                        android:focusable="false"
+                        android:clickable="false" />
+                    <View
+                        android:id="@+id/view35"
+                        android:layout_width="@dimen/streamix_tv_hero_scrim_width"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="start"
+                        android:background="@drawable/tv_home_hero_scrim"
+                        android:importantForAccessibility="no" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/streamix_tv_hero_bottom_fade_height"
+                        android:layout_gravity="bottom"
+                        android:background="@drawable/tv_home_bottom_fade"
+                        android:importantForAccessibility="no"
+                        android:focusable="false"
+                        android:clickable="false" />
+                    <HorizontalScrollView
+                        android:id="@+id/hscroll4"
+                        android:layout_width="match_parent"
+                        android:layout_height="64dp"
+                        android:layout_gravity="top"
+                        android:layout_marginTop="24dp"
+                        android:clipToPadding="false"
+                        android:fillViewport="false"
+                        android:scrollbars="none"
+                        android:overScrollMode="never">
+                        <LinearLayout
+                            android:id="@+id/linear36"
+                            android:layout_width="wrap_content"
+                            android:layout_height="match_parent"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                            android:paddingEnd="@dimen/streamix_tv_content_horizontal">
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view37"
+                                android:layout_width="100dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view38"
+                                android:layout_width="124dp"
+                                android:layout_height="38dp"
+                                android:layout_marginStart="12dp"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view39"
+                                android:layout_width="108dp"
+                                android:layout_height="38dp"
+                                android:layout_marginStart="12dp"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view40"
+                                android:layout_width="116dp"
+                                android:layout_height="38dp"
+                                android:layout_marginStart="12dp"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                    <LinearLayout
+                        android:id="@+id/linear41"
+                        android:layout_width="@dimen/streamix_tv_hero_content_width"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="bottom|start"
+                        android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+                        android:layout_marginBottom="@dimen/streamix_tv_hero_content_bottom"
+                        android:orientation="vertical">
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view42"
+                            android:layout_width="320dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/tv_skeleton_block"
+                            android:clipToOutline="true" />
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view43"
+                            android:layout_width="235dp"
+                            android:layout_height="14dp"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/tv_skeleton_block"
+                            android:clipToOutline="true" />
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view44"
+                            android:layout_width="500dp"
+                            android:layout_height="14dp"
+                            android:layout_marginTop="16dp"
+                            android:background="@drawable/tv_skeleton_block"
+                            android:clipToOutline="true" />
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view45"
+                            android:layout_width="410dp"
+                            android:layout_height="14dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/tv_skeleton_block"
+                            android:clipToOutline="true" />
+                        <LinearLayout
+                            android:id="@+id/linear46"
+                            android:layout_width="wrap_content"
+                            android:layout_height="60dp"
+                            android:layout_marginTop="22dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view47"
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:layout_marginEnd="12dp"
+                                android:background="@drawable/tv_skeleton_circle"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view48"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:layout_marginEnd="12dp"
+                                android:background="@drawable/tv_skeleton_circle"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view49"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:background="@drawable/tv_skeleton_circle"
+                                android:clipToOutline="true" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </FrameLayout>
+                <LinearLayout
+                    android:id="@+id/linear50"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="22dp"
+                    android:paddingBottom="28dp"
+                    android:orientation="vertical">
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view51"
+                        android:layout_width="210dp"
+                        android:layout_height="24dp"
+                        android:layout_marginStart="@dimen/streamix_tv_content_horizontal"
+                        android:background="@drawable/tv_skeleton_block"
+                        android:clipToOutline="true" />
+                    <HorizontalScrollView
+                        android:id="@+id/hscroll5"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:clipToPadding="false"
+                        android:fillViewport="false"
+                        android:scrollbars="none"
+                        android:overScrollMode="never">
+                        <LinearLayout
+                            android:id="@+id/linear52"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal"
+                            android:paddingStart="@dimen/streamix_tv_content_horizontal"
+                            android:paddingEnd="@dimen/streamix_tv_content_horizontal"
+                            android:clipChildren="false"
+                            android:clipToPadding="false">
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view53"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view54"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:layout_marginStart="@dimen/poster_margin_end"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view55"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:layout_marginStart="@dimen/poster_margin_end"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view56"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:layout_marginStart="@dimen/poster_margin_end"
+                                android:background="@drawable/tv_skeleton_block"
+                                android:clipToOutline="true" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+                <!-- Existing hidden compatibility block retained. -->
+                <LinearLayout
+                    android:id="@+id/linear57"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+                    <View
+                        android:id="@+id/view58"
+                        android:layout_width="145dp"
+                        android:layout_height="22dp"
+                        android:background="@drawable/tv_skeleton_block" />
+                    <HorizontalScrollView
+                        android:id="@+id/hscroll6"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fillViewport="false"
+                        android:scrollbars="none"
+                        android:overScrollMode="never">
+                        <LinearLayout
+                            android:id="@+id/linear59"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view60"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:background="@drawable/tv_skeleton_block" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view61"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:background="@drawable/tv_skeleton_block" />
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view62"
+                                android:layout_width="@dimen/poster_width"
+                                android:layout_height="@dimen/poster_height"
+                                android:background="@drawable/tv_skeleton_block" />
+                        </LinearLayout>
+                    </HorizontalScrollView>
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </FrameLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

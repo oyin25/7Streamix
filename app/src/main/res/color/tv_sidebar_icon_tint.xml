@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Place at: res/color/tv_sidebar_icon_tint.xml
+
+    IMPORTANT: your colors.xml currently has a flat <color name="tv_sidebar_icon_tint">
+    entry. Delete that entry — you cannot have two "color" resources with the same
+    name in different files. This state list replaces it, and every existing
+    android:tint="@color/tv_sidebar_icon_tint" reference keeps working unchanged.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="#FFFFFFFF" android:state_focused="true" />
+    <item android:color="#FFFFFFFF" android:state_selected="true" />
+    <item android:color="#8AFFFFFF" />
+</selector>

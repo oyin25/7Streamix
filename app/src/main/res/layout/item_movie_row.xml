@@ -1,0 +1,49 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:orientation="vertical"
+	android:paddingTop="12dp"
+	android:paddingBottom="2dp">
+	<LinearLayout
+		android:id="@+id/linear1"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:gravity="center_vertical"
+		android:orientation="horizontal">
+		<TextView
+			android:id="@+id/rowTitle"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:background="@drawable/tv_poster_focus_selector"
+			android:text="@string/trending_now"
+			android:textSize="18sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:layout_weight="1"
+			android:layout_marginStart="12dp"
+			android:focusable="true"
+			android:focusableInTouchMode="false" />
+		<ImageView
+			android:id="@+id/imageview1"
+			android:layout_width="23dp"
+			android:layout_height="23dp"
+			android:src="@drawable/icon_keyboard_arrow_right_round"
+			android:scaleType="centerInside"
+			android:layout_marginEnd="8dp"
+			android:focusable="false"
+			app:tint="@color/white" />
+	</LinearLayout>
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/rowRecyclerView"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:clipToPadding="false"
+		android:clipChildren="false"
+		android:paddingStart="12dp"
+		android:paddingEnd="12dp"
+		android:overScrollMode="never"
+		android:scrollbars="none" />
+</LinearLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Reuse if these already exist in your project's colors.xml — this file only
+         adds the ones this screen needs. Delete any line that collides with a
+         color you already have (e.g. accent_chartreuse). -->
+
+    <!-- Base -->
+    <color name="profile_bg_root">#0E0E10</color>
+    <color name="profile_bg_elevated">#1C1C1F</color>
+    <color name="profile_text_primary">#FFFFFF</color>
+    <color name="profile_text_secondary">#A6A6AC</color>
+
+    <!-- Brand accent (Streamix design system) -->
+    <color name="accent_chartreuse">#D5EA32</color>
+
+    <!-- Avatar palette (assign one per profile, cycle if you add more) -->
+    <color name="avatar_chartreuse">#D5EA32</color>
+    <color name="avatar_teal">#2FD3C9</color>
+    <color name="avatar_coral">#FF6F5E</color>
+    <color name="avatar_blue">#4C7EFF</color>
+
+    <!-- Kids gradient stops -->
+    <color name="kids_gradient_start">#7B4CE0</color>
+    <color name="kids_gradient_center">#FF3D7F</color>
+    <color name="kids_gradient_end">#FFB020</color>
+
+    <!-- Add / Edit tiles -->
+    <color name="tile_add_edit_bg">#201F23</color>
+    <color name="tile_add_edit_stroke">#33FFFFFF</color>
+
+    <!-- Edit-mode badge -->
+    <color name="edit_badge_bg">#CC000000</color>
+
+    <!-- Ripple -->
+    <color name="ripple_on_dark">#33FFFFFF</color>
+
+    <!-- Hero scrim -->
+    <color name="hero_scrim_top">#00000000</color>
+    <color name="hero_scrim_bottom">#0E0E10</color>
+</resources>

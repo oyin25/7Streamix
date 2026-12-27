@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 20dp rank badge: accent rounded square with a "trending up" arrow. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="20"
+    android:viewportHeight="20">
+    <path
+        android:fillColor="#D5EA32"
+        android:pathData="M4,0h12a4,4 0 0 1 4,4v12a4,4 0 0 1 -4,4H4a4,4 0 0 1 -4,-4V4a4,4 0 0 1 4,-4z" />
+    <path
+        android:pathData="M4.5,13.5 L8.5,9.5 L11,12 L15.5,7"
+        android:strokeColor="#0C0D0F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M12,7 L15.5,7 L15.5,10.5"
+        android:strokeColor="#0C0D0F"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

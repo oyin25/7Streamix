@@ -1,0 +1,966 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/player_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/detailScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:id="@+id/detailRoot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#000000"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/detail_page_bottom_padding">
+
+            <!-- =================================================
+                 TV HERO
+                 ================================================= -->
+
+            <FrameLayout
+                android:id="@+id/detailHeader"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/detail_hero_height"
+                android:background="#000000">
+
+                <org.mayweb.streamix.SkeletonShimmerView
+                    android:id="@+id/detailBackdropSkeleton"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="visible"
+                    android:focusable="false"
+                    android:clickable="false" />
+
+                <ImageView
+                    android:id="@+id/detailBackdropImage"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#000000"
+                    android:contentDescription="@string/detail_backdrop_description"
+                    android:scaleType="centerCrop"
+                    android:visibility="invisible"
+                    android:alpha="0" />
+
+                <!-- Existing cinematic side / readability overlay -->
+                <View
+                    android:id="@+id/detailGradient"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/detail_hero_overlay"
+                    android:importantForAccessibility="no" />
+
+                <!--
+                     Strong full-height bottom blend.
+                     Ends at pure black so the hero visually melts into the
+                     black Details body instead of ending like a hard image card.
+                -->
+                <View
+                    android:id="@+id/detailBottomFade"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/detail_tv_hero_blend"
+                    android:importantForAccessibility="no" />
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/btnBack"
+                    android:layout_width="@dimen/detail_back_button_size"
+                    android:layout_height="@dimen/detail_back_button_size"
+                    android:layout_marginStart="@dimen/detail_back_button_margin"
+                    android:layout_marginTop="@dimen/detail_back_button_margin"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:foreground="@drawable/detail_back_button_focus_foreground"
+                    android:nextFocusDown="@id/detailPlayButton"
+                    android:nextFocusRight="@id/detailPlayButton"
+                    app:cardBackgroundColor="@color/detail_back_button_fill"
+                    app:cardCornerRadius="@dimen/detail_back_button_corner_radius"
+                    app:cardElevation="0dp"
+                    app:contentPadding="0dp">
+
+                    <ImageView
+                        android:id="@+id/imageview5"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/detail_back_action"
+                        android:src="@drawable/detail_ic_back"
+                        app:tint="@android:color/white" />
+
+                </androidx.cardview.widget.CardView>
+
+                <LinearLayout
+                    android:id="@+id/detailHeaderContent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/detail_content_horizontal_padding"
+                    android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                    android:paddingBottom="@dimen/detail_header_content_bottom_padding">
+
+                    <FrameLayout
+                        android:id="@+id/detailPosterShell"
+                        android:layout_width="@dimen/detail_poster_width"
+                        android:layout_height="@dimen/detail_poster_height"
+                        android:background="@drawable/detail_poster_frame">
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/detailPosterSkeleton"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true"
+                            android:visibility="visible" />
+
+                        <ImageView
+                            android:id="@+id/detailPosterImage"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/detail_poster_description"
+                            android:scaleType="centerCrop" />
+
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/detailTitleBox"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/detail_title_gap"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/detailTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="sans-serif-black"
+                            android:maxLines="3"
+                            android:shadowColor="#CC000000"
+                            android:shadowDx="0"
+                            android:shadowDy="2"
+                            android:shadowRadius="8"
+                            android:text=""
+                            android:textColor="@android:color/white"
+                            android:textSize="@dimen/detail_title_size"
+                            android:textStyle="bold" />
+
+                        <!-- =================================================
+                             Binding-compatible TV META SKELETON
+                             IDs/types intentionally match mobile Details XML.
+                             ================================================= -->
+
+                        <LinearLayout
+                            android:id="@+id/detailMetaSkeletonRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="vertical">
+
+                            <org.mayweb.streamix.SkeletonShimmerView
+                                android:id="@+id/skeleton_shimmer_view127"
+                                android:layout_width="300dp"
+                                android:layout_height="16dp"
+                                android:background="@drawable/bg_skeleton_round"
+                                android:clipToOutline="true" />
+
+                            <LinearLayout
+                                android:id="@+id/linear128"
+                                android:layout_width="match_parent"
+                                android:layout_height="36dp"
+                                android:layout_marginTop="13dp"
+                                android:orientation="horizontal">
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view129"
+                                    android:layout_width="82dp"
+                                    android:layout_height="36dp"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view130"
+                                    android:layout_width="66dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginStart="10dp"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true" />
+
+                                <org.mayweb.streamix.SkeletonShimmerView
+                                    android:id="@+id/skeleton_shimmer_view131"
+                                    android:layout_width="60dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginStart="10dp"
+                                    android:background="@drawable/bg_skeleton_round"
+                                    android:clipToOutline="true" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/detailMeta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text=""
+                            android:textSize="@dimen/detail_meta_text"
+                            android:textColor="#D0D0D0"
+                            android:maxLines="2"
+                            android:ellipsize="end"
+                            android:visibility="gone" />
+
+                        <LinearLayout
+                            android:id="@+id/detailBadgeRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/detail_badge_height"
+                            android:layout_marginTop="12dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:id="@+id/detailProviderChip"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_detail_glass_badge"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:visibility="gone">
+
+                                <FrameLayout
+                                    android:id="@+id/detailProviderLogoFrame"
+                                    android:layout_width="58dp"
+                                    android:layout_height="24dp"
+                                    android:visibility="gone">
+
+                                    <org.mayweb.streamix.SkeletonShimmerView
+                                        android:id="@+id/detailProviderLogoSkeleton"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/bg_skeleton_round"
+                                        android:clipToOutline="true"
+                                        android:visibility="gone" />
+
+                                    <ImageView
+                                        android:id="@+id/detailProviderLogo"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="match_parent"
+                                        android:scaleType="fitCenter"
+                                        android:adjustViewBounds="true"
+                                        android:contentDescription="Original network" />
+
+                                </FrameLayout>
+
+                                <TextView
+                                    android:id="@+id/detailProviderText"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="7dp"
+                                    android:text=""
+                                    android:textSize="14sp"
+                                    android:textStyle="bold"
+                                    android:textColor="#FFFFFF"
+                                    android:maxLines="1"
+                                    android:visibility="gone" />
+
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/detailCertificationChip"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:layout_marginStart="10dp"
+                                android:background="@drawable/bg_detail_glass_badge"
+                                android:gravity="center"
+                                android:paddingStart="13dp"
+                                android:paddingEnd="13dp"
+                                android:text=""
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/detailQualityChip"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:layout_marginStart="10dp"
+                                android:background="@drawable/bg_detail_glass_badge"
+                                android:gravity="center"
+                                android:paddingStart="13dp"
+                                android:paddingEnd="13dp"
+                                android:text=""
+                                android:textSize="14sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"
+                                android:visibility="gone" />
+
+                            <TextView
+                                android:id="@+id/detailRating"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="13dp"
+                                android:text=""
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"
+                                android:visibility="gone" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- =================================================
+                 TV BUTTONS
+                 Download exists for ViewBinding compatibility but is GONE.
+                 ================================================= -->
+
+            <LinearLayout
+                android:id="@+id/detailButtons"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/detail_buttons_top_margin"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding">
+
+                <LinearLayout
+                    android:id="@+id/detailPlayButton"
+                    android:layout_width="@dimen/detail_action_button_width"
+                    android:layout_height="@dimen/detail_action_button_height"
+                    android:layout_marginEnd="@dimen/detail_button_gap"
+                    android:background="@drawable/detail_button_primary_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:gravity="center"
+                    android:minWidth="@dimen/detail_action_button_width"
+                    android:nextFocusLeft="@id/btnBack"
+                    android:nextFocusRight="@id/detailSaveButton"
+                    android:orientation="horizontal"
+                    android:paddingStart="26dp"
+                    android:paddingEnd="26dp">
+
+                    <ImageView
+                        android:id="@+id/imageview4"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/detail_play_action"
+                        android:layout_marginEnd="10dp"
+                        android:src="@drawable/detail_ic_play"
+                        app:tint="@color/detail_primary_button_text" />
+
+                    <TextView
+                        android:id="@+id/textview7"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_play_action"
+                        android:textColor="@color/detail_primary_button_text"
+                        android:textSize="@dimen/detail_action_button_text_size"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/detailSaveButton"
+                    android:layout_width="@dimen/detail_action_button_width"
+                    android:layout_height="@dimen/detail_action_button_height"
+                    android:background="@drawable/detail_button_secondary_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:gravity="center"
+                    android:minWidth="@dimen/detail_action_button_width"
+                    android:nextFocusLeft="@id/detailPlayButton"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp">
+
+                    <ImageView
+                        android:id="@+id/imageview6"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="9dp"
+                        android:contentDescription="@string/detail_my_list_action"
+                        android:src="@drawable/ic_bookmark_outline"
+                        android:scaleType="centerInside"
+                        app:tint="@android:color/white" />
+
+                    <TextView
+                        android:id="@+id/textview8"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/detail_my_list_action"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/detail_action_button_text_size"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/detailDownloadButton"
+                    android:layout_width="@dimen/detail_action_button_height"
+                    android:layout_height="@dimen/detail_action_button_height"
+                    android:layout_marginStart="@dimen/detail_button_gap"
+                    android:background="@drawable/detail_button_secondary_selector"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/detailDownloadIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_download_streamix"
+                        android:scaleType="centerInside"
+                        android:contentDescription="Download"
+                        app:tint="@android:color/white" />
+
+                </LinearLayout>
+                
+                <LinearLayout
+    android:id="@+id/detailDiscussButton"
+    android:layout_width="74dp"
+    android:layout_height="@dimen/detail_action_button_height"
+    android:layout_marginStart="@dimen/detail_button_gap"
+    android:background="@drawable/detail_button_secondary_selector"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/textview2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Discuss"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFF" />
+
+</LinearLayout>
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/detailOverview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/detail_overview_top_margin"
+                android:lineSpacingExtra="4dp"
+                android:maxWidth="@dimen/detail_body_max_width"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                android:text=""
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/detail_overview_size" />
+
+            <!-- =================================================
+                 TV LOWER-CONTENT SKELETON
+                 Mobile IDs/types intentionally mirrored.
+                 ================================================= -->
+
+            <LinearLayout
+                android:id="@+id/detailSectionsSkeleton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/detail_section_top_margin"
+                android:paddingBottom="20dp"
+                android:visibility="visible">
+
+                <View
+                    android:id="@+id/view132"
+                    android:layout_width="260dp"
+                    android:layout_height="30dp"
+                    android:layout_marginStart="@dimen/detail_content_horizontal_padding"
+                    android:background="@drawable/bg_skeleton_round" />
+
+                <HorizontalScrollView
+                    android:id="@+id/hscroll20"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/detail_trailer_row_height"
+                    android:layout_marginTop="18dp"
+                    android:scrollbars="none"
+                    android:overScrollMode="never">
+
+                    <LinearLayout
+                        android:id="@+id/linear133"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/detail_content_horizontal_padding"
+                        android:paddingEnd="@dimen/detail_content_horizontal_padding">
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view134"
+                            android:layout_width="340dp"
+                            android:layout_height="190dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view135"
+                            android:layout_width="340dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:layout_width="340dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+                <View
+                    android:id="@+id/view136"
+                    android:layout_width="125dp"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginStart="@dimen/detail_content_horizontal_padding"
+                    android:background="@drawable/bg_skeleton_round" />
+
+                <HorizontalScrollView
+                    android:id="@+id/hscroll21"
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp"
+                    android:layout_marginTop="16dp"
+                    android:scrollbars="none"
+                    android:overScrollMode="never">
+
+                    <LinearLayout
+                        android:id="@+id/linear137"
+                        android:layout_width="wrap_content"
+                        android:layout_height="match_parent"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/detail_content_horizontal_padding"
+                        android:paddingEnd="@dimen/detail_content_horizontal_padding">
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view138"
+                            android:layout_width="110dp"
+                            android:layout_height="150dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view139"
+                            android:layout_width="110dp"
+                            android:layout_height="150dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view140"
+                            android:layout_width="110dp"
+                            android:layout_height="150dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view141"
+                            android:layout_width="110dp"
+                            android:layout_height="150dp"
+                            android:layout_marginStart="18dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+                <View
+                    android:id="@+id/view142"
+                    android:layout_width="220dp"
+                    android:layout_height="28dp"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginStart="@dimen/detail_content_horizontal_padding"
+                    android:background="@drawable/bg_skeleton_round" />
+
+                <HorizontalScrollView
+                    android:id="@+id/hscroll22"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:scrollbars="none"
+                    android:overScrollMode="never">
+
+                    <LinearLayout
+                        android:id="@+id/linear143"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="@dimen/detail_content_horizontal_padding"
+                        android:paddingEnd="@dimen/detail_content_horizontal_padding">
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view144"
+                            android:layout_width="@dimen/poster_width"
+                            android:layout_height="@dimen/poster_height"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view145"
+                            android:layout_width="@dimen/poster_width"
+                            android:layout_height="@dimen/poster_height"
+                            android:layout_marginStart="@dimen/poster_margin_end"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view146"
+                            android:layout_width="@dimen/poster_width"
+                            android:layout_height="@dimen/poster_height"
+                            android:layout_marginStart="@dimen/poster_margin_end"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:layout_width="@dimen/poster_width"
+                            android:layout_height="@dimen/poster_height"
+                            android:layout_marginStart="@dimen/poster_margin_end"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/seasonSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/detail_section_top_margin"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/seasonSectionTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/detail_content_horizontal_padding"
+                    android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                    android:text="Episodes"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/detail_subsection_title_size"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/seasonSelector"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/detail_action_button_height"
+                    android:layout_marginStart="@dimen/detail_content_horizontal_padding"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/detail_button_secondary_selector"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:focusableInTouchMode="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="16dp">
+
+                    <TextView
+                        android:id="@+id/seasonSelectorText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Season 1"
+                        android:textColor="@android:color/white"
+                        android:textSize="@dimen/detail_action_button_text_size"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/seasonSelectorChevron"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:gravity="center"
+                        android:text="⌄"
+                        android:textColor="@android:color/white"
+                        android:textSize="22sp" />
+
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/episodeRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingStart="@dimen/detail_content_horizontal_padding"
+                    android:paddingEnd="@dimen/detail_content_horizontal_padding" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/trailerSection"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/detail_section_top_margin"
+                android:paddingBottom="8dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/trailerTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingStart="@dimen/detail_content_horizontal_padding"
+                    android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                    android:paddingBottom="14dp"
+                    android:text="@string/detail_trailer_title"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/detail_section_title_size"
+                    android:textStyle="bold" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/trailerRecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/detail_trailer_row_height"
+                    android:clipToPadding="false"
+                    android:nestedScrollingEnabled="false"
+                    android:paddingStart="@dimen/detail_content_horizontal_padding"
+                    android:paddingEnd="@dimen/detail_content_horizontal_padding" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/castTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/detail_section_top_margin"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                android:text="@string/detail_cast_title"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/detail_subsection_title_size"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/castRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/recommendationTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/detail_recommendation_top_margin"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                android:text="@string/detail_recommendation_title"
+                android:textColor="@android:color/white"
+                android:textSize="@dimen/detail_subsection_title_size"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recommendationRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:clipToPadding="false"
+                android:nestedScrollingEnabled="false"
+                android:paddingStart="@dimen/detail_content_horizontal_padding"
+                android:paddingEnd="@dimen/detail_content_horizontal_padding"
+                android:visibility="gone" />
+                
+                <!-- =========================================================
+     MOBILE SOCIAL / COMMENTS VIEW-BINDING COMPATIBILITY
+
+     These views exist on mobile Details.
+     Keep them on TV as GONE instead of removing the IDs.
+     ========================================================= -->
+
+<LinearLayout
+    android:id="@+id/detailSocialSection"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/detailSocialTabs"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/detail_content_horizontal_padding"
+        android:paddingEnd="@dimen/detail_content_horizontal_padding">
+
+        <TextView
+            android:id="@+id/detailMoreLikeTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="More Like This"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:paddingStart="4dp"
+            android:paddingEnd="14dp" />
+
+        <View
+            android:id="@+id/view2"
+            android:layout_width="1dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:background="#35353A" />
+
+        <TextView
+            android:id="@+id/detailCommentsTab"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="Comments"
+            android:textSize="17sp"
+            android:textColor="#8E8E93"
+            android:focusable="true"
+            android:focusableInTouchMode="false"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp" />
+
+    </LinearLayout>
+
+
+    <LinearLayout
+        android:id="@+id/detailCommentsPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/detailCommentsState"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:paddingStart="18dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="18dp"
+            android:text="Loading comments…"
+            android:textColor="#8E8E93"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/detailCommentsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:nestedScrollingEnabled="false"
+            android:paddingStart="@dimen/detail_content_horizontal_padding"
+            android:paddingEnd="@dimen/detail_content_horizontal_padding"
+            android:paddingBottom="8dp" />
+
+
+        <LinearLayout
+            android:id="@+id/detailCommentComposer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/detail_content_horizontal_padding"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="@dimen/detail_content_horizontal_padding"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_button_info"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingTop="7dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="7dp">
+
+            <EditText
+                android:id="@+id/detailCommentInput"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@android:color/transparent"
+                android:gravity="center_vertical"
+                android:hint="Add a comment…"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLines="5"
+                android:minHeight="42dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="8dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#77777D"
+                android:textSize="14sp" />
+
+
+            <TextView
+                android:id="@+id/detailCommentSend"
+                android:layout_width="64dp"
+                android:layout_height="40dp"
+                android:background="@drawable/bg_button_play"
+                android:focusable="true"
+                android:focusableInTouchMode="false"
+                android:gravity="center"
+                android:text="Post"
+                android:textColor="#141414"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</LinearLayout>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</FrameLayout>

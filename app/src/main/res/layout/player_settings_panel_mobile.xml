@@ -1,0 +1,107 @@
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/player_settings_overlay_root"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="@android:color/transparent">
+	<View
+		android:id="@+id/player_settings_scrim"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="#000000"
+		android:focusable="false" />
+	<LinearLayout
+		android:id="@+id/player_settings_panel"
+		android:layout_width="match_parent"
+		android:layout_height="560dp"
+		android:background="@drawable/player_settings_panel_mobile_bg"
+		android:orientation="vertical"
+		android:layout_gravity="bottom"
+		android:elevation="0dp">
+		<View
+			android:id="@+id/player_settings_accent"
+			android:layout_width="72dp"
+			android:layout_height="3dp"
+			android:background="#D5EA32"
+			android:layout_marginStart="20dp" />
+		<LinearLayout
+			android:id="@+id/linear10"
+			android:layout_width="match_parent"
+			android:layout_height="76dp"
+			android:gravity="center_vertical"
+			android:orientation="horizontal"
+			android:paddingStart="18dp"
+			android:paddingEnd="16dp">
+			<TextView
+				android:id="@+id/player_settings_back"
+				android:focusable="false"
+				android:layout_width="42dp"
+				android:layout_height="42dp"
+				android:background="@drawable/player_settings_header_button_selector"
+				android:gravity="center_horizontal|center_vertical"
+				android:text="‹"
+				android:textSize="34sp"
+				android:textColor="#FFFFFF"
+				android:visibility="gone"
+				android:contentDescription="Back" />
+			<LinearLayout
+				android:id="@+id/linear11"
+				android:layout_width="0dp"
+				android:layout_height="wrap_content"
+				android:orientation="vertical"
+				android:layout_weight="1"
+				android:layout_marginStart="4dp">
+				<TextView
+					android:id="@+id/player_settings_kicker"
+					android:focusable="false"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="STREAMIX PLAYER"
+					android:textStyle="bold"
+					android:textColor="#D5EA32"
+					android:textSize="9.5sp"
+					android:letterSpacing="0.16"
+					android:fontFamily="sans-serif-medium" />
+				<TextView
+					android:id="@+id/player_settings_title"
+					android:focusable="false"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="3dp"
+					android:text="Playback settings"
+					android:textSize="22sp"
+					android:textStyle="bold"
+					android:textColor="#FFFFFF"
+					android:maxLines="1"
+					android:ellipsize="end"
+					android:fontFamily="sans-serif" />
+			</LinearLayout>
+			<TextView
+				android:id="@+id/player_settings_close"
+				android:focusable="false"
+				android:layout_width="42dp"
+				android:layout_height="42dp"
+				android:background="@drawable/player_settings_header_button_selector"
+				android:gravity="center_horizontal|center_vertical"
+				android:text="×"
+				android:textSize="27sp"
+				android:textColor="#C9CCC4"
+				android:contentDescription="Close" />
+		</LinearLayout>
+		<View
+			android:id="@+id/view12"
+			android:layout_width="match_parent"
+			android:layout_height="1dp"
+			android:background="#FFFFFF" />
+		<FrameLayout
+			android:id="@+id/player_settings_body_host"
+			android:layout_width="match_parent"
+			android:layout_height="0dp"
+			android:paddingBottom="18dp"
+			android:layout_weight="1"
+			android:paddingStart="14dp"
+			android:paddingEnd="14dp" />
+	</LinearLayout>
+</FrameLayout>

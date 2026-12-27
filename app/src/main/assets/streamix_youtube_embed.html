@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #000; overflow: hidden; }
+  #p { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<div id="p"></div>
+<script>
+/*
+ * Streamix YouTube embed bridge.
+ * The native PlayerActivity controller drives this page through window.sx.*;
+ * this page reports back through the "StreamixYT" JavaScript interface.
+ * Placeholders replaced by Java: __VIDEO_ID__, __START__, __AUTOPLAY__, __ORIGIN__
+ */
+var sx = { player: null, ready: false, timer: null, lastState: -2 };
+
+function onYouTubeIframeAPIReady() {
+  sx.player = new YT.Player('p', {
+    width: '100%',
+    height: '100%',
+    videoId: '__VIDEO_ID__',
+    playerVars: {
+      autoplay: __AUTOPLAY__,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      iv_load_policy: 3,
+      modestbranding: 1,
+      rel: 0,
+      playsinline: 1,
+      cc_load_policy: 0,
+      enablejsapi: 1,
+      start: __START__,
+      origin: '__ORIGIN__'
+    },
+    events: {
+      onReady: function () {
+        sx.ready = true;
+        StreamixYT.onReady();
+        if (sx.timer) clearInterval(sx.timer);
+        sx.timer = setInterval(sx.tick, 250);
+      },
+      onStateChange: function (e) { StreamixYT.onState(e.data); },
+      onError: function (e) { StreamixYT.onError(e.data); }
+    }
+  });
+}
+
+sx.tick = function () {
+  try {
+    var p = sx.player;
+    if (!p || !p.getCurrentTime) return;
+    StreamixYT.onTime(p.getCurrentTime() || 0, p.getDuration() || 0, p.getVideoLoadedFraction() || 0);
+  } catch (e) {}
+};
+
+sx.load = function (id, start, autoplay) {
+  if (!sx.ready) return;
+  var args = { videoId: id, startSeconds: start };
+  if (autoplay) sx.player.loadVideoById(args); else sx.player.cueVideoById(args);
+};
+sx.play  = function () { if (sx.ready) sx.player.playVideo(); };
+sx.pause = function () { if (sx.ready) sx.player.pauseVideo(); };
+sx.seek  = function (s) { if (sx.ready) sx.player.seekTo(s, true); };
+sx.rate  = function (r) { if (sx.ready) sx.player.setPlaybackRate(r); };
+
+(function () {
+  var tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(tag);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="fragment_live_tv" type="layout">@layout/fragment_live_tv_tv</item>
+    <item name="item_live_channel" type="layout">@layout/item_live_channel_tv</item>
+    <item name="item_live_competition" type="layout">@layout/item_live_competition_tv</item>
+    <item name="item_live_event" type="layout">@layout/item_live_event_tv</item>
+    <item name="item_live_replay" type="layout">@layout/item_live_replay_tv</item>
+    <item name="item_live_score_match" type="layout">@layout/item_live_score_match_tv</item>
+</resources>

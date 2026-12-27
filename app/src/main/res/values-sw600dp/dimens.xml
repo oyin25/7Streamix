@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Hero -->
+    <dimen name="hero_height">520dp</dimen>
+    <dimen name="hero_title_size">42sp</dimen>
+    <dimen name="hero_desc_size">17sp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="home_section_title_size">26sp</dimen>
+    <dimen name="home_continue_title_size">26sp</dimen>
+    <dimen name="home_top10_title_size">28sp</dimen>
+    <dimen name="button_text_size">18sp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="home_button_height">58dp</dimen>
+    <dimen name="home_button_icon_size">26dp</dimen>
+    <dimen name="home_button_icon_gap">10dp</dimen>
+    <dimen name="home_button_gap">14dp</dimen>
+
+    <!-- Recycler heights -->
+    <dimen name="continue_recycler_height">260dp</dimen>
+    <dimen name="top10_recycler_height">280dp</dimen>
+
+    <!-- Section spacing -->
+    <dimen name="section_title_start">42dp</dimen>
+    <dimen name="section_title_end">42dp</dimen>
+    <dimen name="section_title_bottom">14dp</dimen>
+    <dimen name="section_top">28dp</dimen>
+    <dimen name="section_bottom">14dp</dimen>
+
+    <!-- Poster cards -->
+    <dimen name="poster_width">150dp</dimen>
+    <dimen name="poster_height">225dp</dimen>
+    <dimen name="poster_margin_end">14dp</dimen>
+
+
+<!-- Hero -->
+
+    <dimen name="tv_hero_height">550dp</dimen>
+    <dimen name="tv_hero_content_max_width">460dp</dimen>
+    <dimen name="tv_content_padding_horizontal">72dp</dimen>
+    <dimen name="tv_content_padding_vertical">64dp</dimen>
+    <dimen name="tv_hero_title_size">40sp</dimen>
+    <dimen name="tv_hero_description_size">17sp</dimen>
+    <dimen name="tv_row_height">190dp</dimen>
+    
+
+    <!-- Layout spacing tuned for 1080p TV -->
+    
+    <dimen name="tv_row_spacing_top">36dp</dimen>
+    <dimen name="tv_section_title_size">20sp</dimen>
+
+    <!-- Buttons -->
+    <dimen name="tv_button_height">52dp</dimen>
+    <dimen name="tv_button_min_width">170dp</dimen>
+    <dimen name="tv_button_radius">6dp</dimen>
+    <dimen name="tv_button_spacing">16dp</dimen>
+
+    <!-- Sidebar offset, so content on other TV screens never sits under tvSidebar -->
+    <dimen name="tv_sidebar_width">82dp</dimen>
+
+    <!-- Page header (Movies / Series) -->
+    <dimen name="tv_page_title_size">32sp</dimen>
+    <dimen name="tv_page_subtitle_size">15sp</dimen>
+
+    <!-- Filter chips -->
+    <dimen name="tv_chip_height">44dp</dimen>
+    <dimen name="tv_chip_radius">22dp</dimen>
+    <dimen name="tv_chip_horizontal_padding">22dp</dimen>
+    <dimen name="tv_chip_spacing">12dp</dimen>
+    <dimen name="main_sidebar_width">92dp</dimen>
+<dimen name="main_sidebar_padding_top">28dp</dimen>
+<dimen name="main_sidebar_padding_bottom">24dp</dimen>
+<dimen name="main_sidebar_logo_size">48dp</dimen>
+<dimen name="main_sidebar_logo_margin_bottom">36dp</dimen>
+<dimen name="main_sidebar_item_size">64dp</dimen>
+<dimen name="main_sidebar_item_gap">16dp</dimen>
+<dimen name="main_sidebar_icon_size">28dp</dimen>
+<dimen name="main_sidebar_label_size">10sp</dimen>
+
+    <dimen name="detail_hero_height">520dp</dimen>
+    <dimen name="detail_bottom_fade_height">260dp</dimen>
+    <dimen name="detail_content_horizontal_padding">84dp</dimen>
+    <dimen name="detail_header_content_bottom_padding">56dp</dimen>
+    <dimen name="detail_poster_width">196dp</dimen>
+    <dimen name="detail_poster_height">294dp</dimen>
+    <dimen name="detail_title_size">42sp</dimen>
+    <dimen name="detail_meta_size">17sp</dimen>
+    <dimen name="detail_action_button_width">224dp</dimen>
+    <dimen name="detail_action_button_height">58dp</dimen>
+    <dimen name="detail_overview_size">18sp</dimen>
+    <dimen name="detail_body_max_width">920dp</dimen>
+    <dimen name="detail_trailer_row_height">236dp</dimen>
+
+
+      <dimen name="search_content_padding_start">108dp</dimen>
+    <dimen name="search_content_padding_top">52dp</dimen>
+    <dimen name="search_content_padding_end">60dp</dimen>
+    <dimen name="search_content_padding_bottom">48dp</dimen>
+    <dimen name="search_page_title_size">50sp</dimen>
+    <dimen name="search_page_subtitle_size">19sp</dimen>
+    <dimen name="search_input_height">100dp</dimen>
+    <dimen name="search_input_title_size">23sp</dimen>
+    <dimen name="search_quick_title_size">26sp</dimen>
+    <dimen name="search_chip_min_width">136dp</dimen>
+    <dimen name="search_section_padding_horizontal">32dp</dimen>
+    <dimen name="search_section_title_size">28sp</dimen>
+    <dimen name="search_row_height">242dp</dimen>
+    <dimen name="search_accent_primary_size">620dp</dimen>
+    <dimen name="search_accent_primary_shift_x">220dp</dimen>
+    <dimen name="search_accent_secondary_size">420dp</dimen>
+    <dimen name="search_accent_secondary_shift_y">160dp</dimen>
+    
+    <dimen name="detail_meta_text">16sp</dimen>
+<dimen name="detail_badge_row_height">44dp</dimen>
+<dimen name="detail_badge_height">36dp</dimen>
+<dimen name="detail_badge_text">14sp</dimen>
+<dimen name="detail_provider_logo_width">58dp</dimen>
+<dimen name="detail_provider_logo_height">24dp</dimen>
+<dimen name="detail_rating_text">16sp</dimen>
+
+</resources>

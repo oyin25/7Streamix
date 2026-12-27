@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    TV "You're watching" pause overlay (10-foot design).
+
+    Keep these ids: PauseIdlePromptController and PlayerActivity look them up.
+        pauseIdlePrompt, pausePromptTitle, pausePromptEpisode,
+        pausePromptMeta, pausePromptGenres, pausePromptDescription
+
+    tag="fade_only" on the root makes the controller fade instead of scaling
+    (a scaled full-screen scrim would show an edge while animating).
+    tag="slide" marks the info block the controller slides in.
+
+    layout-television and layout-sw600dp-w840dp must stay identical: on TVs the
+    sw600dp-w840dp folder wins over television, so both are needed.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/pauseIdlePrompt"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:alpha="0"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="no"
+    android:tag="fade_only"
+    android:visibility="invisible">
+
+    <!-- Scrim: covers the left ~60% of the screen only. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:weightSum="100">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="62"
+            android:background="@drawable/sx_pause_scrim_tv" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="38" />
+    </LinearLayout>
+
+    <!-- Info block (left, slightly above centre so subtitles stay clear). -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="56dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="56dp"
+        android:orientation="vertical"
+        android:tag="slide">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="3dp"
+            android:background="@color/player_accent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.18"
+            android:text="YOU&#8217;RE WATCHING"
+            android:textColor="@color/player_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pausePromptTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="0.95"
+            android:maxLines="2"
+            android:maxWidth="480dp"
+            android:shadowColor="#99000000"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="6"
+            android:textColor="@color/player_text_primary"
+            android:textSize="38sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pausePromptEpisode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:maxWidth="480dp"
+            android:textColor="@color/player_text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pausePromptMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:maxWidth="480dp"
+            android:textColor="@color/player_text_secondary"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pausePromptGenres"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:maxWidth="480dp"
+            android:textColor="@color/player_text_secondary"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pausePromptDescription"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:lineSpacingMultiplier="1.2"
+            android:maxLines="4"
+            android:maxWidth="480dp"
+            android:textColor="@color/player_text_secondary"
+            android:textSize="17sp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- State tag, bottom right inside the TV safe area. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="56dp"
+        android:layout_marginBottom="40dp"
+        android:background="@drawable/sx_pause_pill_tv"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="18dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="9dp">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="16dp"
+            android:background="@color/player_text_primary" />
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="4dp"
+            android:background="@color/player_text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans"
+            android:includeFontPadding="false"
+            android:letterSpacing="0.14"
+            android:text="PAUSED"
+            android:textColor="@color/player_text_primary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

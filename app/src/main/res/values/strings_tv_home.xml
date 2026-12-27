@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_hero_backdrop_description">Featured title backdrop</string>
+    <string name="tv_watch">Watch</string>
+    <string name="tv_more_info">More Info</string>
+    <string name="tv_watch_content_description">Watch featured title</string>
+    <string name="tv_more_info_content_description">Open more information</string>
+    <string name="tv_meta_separator">&#8226;</string>
+    <string name="tv_placeholder_title">Featured Title</string>
+    <string name="tv_placeholder_year">2026</string>
+    <string name="tv_placeholder_rating">16+</string>
+    <string name="tv_placeholder_genre">Action &#8226; Drama</string>
+    <string name="tv_placeholder_description">Short synopsis of the featured title goes here, giving viewers just enough to decide what to watch next.</string>
+    <string name="tv_continue_watching">Continue Watching</string>
+    <string name="tv_top_movies_nigeria">Top 10 Movies in Nigeria</string>
+    <string name="tv_top_shows_today">Top 10 TV Shows Today</string>
+    <string name="tv_fallback_title">Featured Title</string>
+    <string name="tv_fallback_year">Year N/A</string>
+    <string name="tv_fallback_rating">NR</string>
+    <string name="tv_fallback_genre">Genre N/A</string>
+    <string name="tv_fallback_description">Description coming soon.</string>
+</resources>

@@ -1,0 +1,515 @@
+<manifest
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	package="org.mayweb.streamix">
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+	<uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+	<uses-permission android:name="android.permission.RUN_USER_INITIATED_JOBS" />
+	<uses-permission android:name="android.permission.CAMERA" />
+	<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+	<uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+	<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+	<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+	<uses-permission android:name="android.permission.USE_BIOMETRIC" />
+	<uses-permission android:name="android.permission.ACCESS_BROADCAST_RESPONSE_STATS" />
+	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+	<uses-permission android:name="android.permission.WAKE_LOCK" />
+	<uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+	<uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+	<uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+	<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+	<uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+	<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+	<uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+	<uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+	<uses-permission android:name="android.permission.NEARBY_WIFI_DEVICES" android:usesPermissionFlags="neverForLocation" />
+	<uses-permission android:name="com.android.providers.tv.permission.WRITE_EPG_DATA" />
+	<application
+		android:allowBackup="true"
+		android:icon="@mipmap/ic_launcher"
+		android:label="@string/app_name"
+		android:name=".SketchApplication"
+		android:requestLegacyExternalStorage="true"
+		android:usesCleartextTraffic="true"
+		android:theme="@style/AppTheme"
+		android:banner="@drawable/banner">
+		<activity
+			android:name=".MainActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:theme="@style/AppTheme"
+			android:windowSoftInputMode="stateHidden"
+			android:exported="true">
+<intent-filter>
+        <action android:name="STREAMIX_NOTIFICATION_OPEN" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+</activity>
+		<activity
+			android:name=".DetailsActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:theme="@style/Theme.NetflixClone.TransparentDetails"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".PlayerActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:screenOrientation="fullSensor"
+			android:theme="@style/AppTheme"
+			android:windowSoftInputMode="stateHidden"
+			android:label="@string/play_with_streamix"
+			android:exported="true">
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <data android:mimeType="video/*" />
+</intent-filter>
+</activity>
+		<activity
+			android:name=".LoginActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true" />
+		<activity
+			android:name=".SeeAllActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".ProfileActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".SplashActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:theme="@style/AppTheme"
+			android:windowSoftInputMode="stateHidden"
+			android:banner="@drawable/banner"
+			android:exported="true">
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+			</intent-filter>
+
+<intent-filter>
+    <action android:name="android.intent.action.MAIN" />
+    <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+</intent-filter>
+		</activity>
+		<activity
+			android:name=".ProviderActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".DownloadActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".PairTvActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme"
+			android:windowSoftInputMode="stateHidden"
+			android:exported="true">
+<intent-filter android:autoVerify="true">
+    <action android:name="android.intent.action.VIEW" />
+
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+
+    <data
+        android:scheme="https"
+        android:host="api.mayweb.org"
+        android:pathPrefix="/app/tv/connect" />
+</intent-filter>
+
+<intent-filter>
+    <action android:name="android.intent.action.VIEW" />
+    <category android:name="android.intent.category.DEFAULT" />
+    <category android:name="android.intent.category.BROWSABLE" />
+    <data
+        android:scheme="streamix"
+        android:host="pair-tv" />
+</intent-filter>
+</activity>
+		<activity
+			android:name=".CommunityActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true" />
+		<activity
+			android:name=".PaymentActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:screenOrientation="portrait"
+			android:theme="@style/AppTheme"
+			android:windowSoftInputMode="stateHidden"
+			android:launchMode="singleTop"
+			android:exported="true">
+    <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data
+            android:scheme="https"
+            android:host="api.mayweb.org"
+            android:pathPrefix="/app/payment/return" />
+    </intent-filter>
+</activity>
+		<activity
+			android:name=".DebugActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".ChooseProfileActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true"
+			android:windowSoftInputMode="stateHidden" />
+		<activity
+			android:name=".PersonDetailsActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true" />
+		<activity
+			android:name=".ProfileSettingsActivity"
+			android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+			android:hardwareAccelerated="true"
+			android:supportsPictureInPicture="true" />
+		<provider
+			android:name="androidx.startup.InitializationProvider"
+			android:authorities="org.mayweb.streamix.androidx-startup"
+			android:exported="false">
+			<meta-data
+				android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+				android:value="androidx.startup" />
+			<meta-data
+				android:name="androidx.emoji2.text.EmojiCompatInitializer"
+				android:value="androidx.startup" />
+		</provider>
+		<meta-data
+			android:name="com.google.android.gms.version"
+			android:value="@integer/google_play_services_version" />
+		<provider
+			android:name="com.google.firebase.provider.FirebaseInitProvider"
+			android:authorities="org.mayweb.streamix.firebaseinitprovider"
+			android:exported="false"
+			android:initOrder="100" />
+		<service
+			android:name="com.google.firebase.components.ComponentDiscoveryService"
+			android:exported="false">
+			<meta-data
+				android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+				android:value="com.google.firebase.components.ComponentRegistrar" />
+
+<meta-data
+    android:name="com.google.firebase.components:com.google.firebase.iid.Registrar"
+    android:value="com.google.firebase.components.ComponentRegistrar" />
+		</service>
+		<receiver
+			android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+			android:exported="true"
+			android:permission="com.google.android.c2dm.permission.SEND">
+			<intent-filter>
+				<action android:name="com.google.android.c2dm.intent.RECEIVE" />
+			</intent-filter>
+		</receiver>
+		<activity
+			android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+			android:excludeFromRecents="true"
+			android:exported="false"
+			android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+		<service
+			android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+			android:exported="true"
+			android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION" />
+		<uses-library
+			android:name="org.apache.http.legacy"
+			android:required="false" />
+
+     
+        <activity
+            android:name="org.mayweb.streamix.addon.ui.AddonInstallActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="true"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme">
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="stremio" />
+            </intent-filter>
+
+        </activity>
+
+        <!-- Internal Streamix add-on management screen. -->
+        <activity
+            android:name="org.mayweb.streamix.addon.ui.AddonManagerActivity"
+            android:configChanges="orientation|screenSize"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:theme="@style/AppTheme" />
+            
+         <activity
+    android:name="org.mayweb.streamix.settings.SettingsActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+    android:exported="false"
+    android:hardwareAccelerated="true"
+    android:theme="@style/AppTheme"
+    android:windowSoftInputMode="stateHidden" />   
+    
+    <activity
+    android:name=".settings.RecentTorrentsActivity"
+    android:exported="false"
+    android:hardwareAccelerated="true"
+    android:theme="@style/AppTheme" />
+    
+    <activity
+    android:name=".remote.RemoteTvActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+    android:exported="false"
+    android:hardwareAccelerated="true"
+    android:theme="@style/AppTheme"
+    android:windowSoftInputMode="stateHidden" />
+    
+    <activity
+    android:name=".LiveTvActivity"
+    android:exported="false" />
+
+<activity
+    android:name=".live.LiveStreamPlayerActivity"
+    android:exported="false"
+    android:configChanges="keyboard|keyboardHidden|orientation|screenSize" />
+    
+    
+    <activity
+    android:name=".StreamixShareLinkActivity"
+    android:exported="true"
+    android:excludeFromRecents="true"
+    android:noHistory="true"
+    android:theme="@android:style/Theme.NoDisplay">
+    <intent-filter android:autoVerify="true">
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="https" android:host="api.mayweb.org" android:pathPrefix="/app/share"/>
+    </intent-filter>
+    <intent-filter>
+        <action android:name="android.intent.action.VIEW"/>
+        <category android:name="android.intent.category.DEFAULT"/>
+        <category android:name="android.intent.category.BROWSABLE"/>
+        <data android:scheme="streamix" android:host="share"/>
+    </intent-filter>
+</activity>
+
+    
+    <!-- Streamix update installer screen -->
+<activity
+    android:name=".StreamixUpdateInstallActivity"
+    android:exported="false"
+    android:excludeFromRecents="true"
+    android:theme="@style/AppTheme" />
+    
+    
+    <activity
+    android:name=".ReelsActivity"
+    android:exported="false"
+    android:theme="@style/ReelActivityTheme" />
+    
+    
+    <activity
+    android:name=".StreamixShareActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+    android:exported="false"
+    android:hardwareAccelerated="true"
+    android:theme="@style/AppTheme"
+    android:windowSoftInputMode="stateHidden" />
+    
+    
+        <activity
+        android:name="org.mayweb.streamix.WatchNextLaunchActivity"
+        android:exported="true"
+        android:excludeFromRecents="true"
+        android:taskAffinity=""
+        android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        
+        <activity
+    android:name="org.mayweb.streamix.youtube.YouTubeDetailsActivity"
+    android:exported="false"
+    android:theme="@style/NoActionBar" />
+    
+    <!-- First-run "Set up your sources" page (one-tap add-on install). -->
+<activity
+    android:name="org.mayweb.streamix.addon.ui.AddonOnboardingActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+    android:exported="false"
+    android:hardwareAccelerated="true"
+    android:theme="@style/AppTheme" />
+    
+    
+    <activity
+    android:name=".PremiumActivity"
+    android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout"
+    android:exported="false"
+    android:theme="@style/AppTheme"
+    android:windowSoftInputMode="stateHidden" />
+    
+    
+    
+    
+    <receiver
+    android:name="org.mayweb.streamix.live.SportReminderReceiver"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+        <action android:name="android.intent.action.TIME_SET" />
+        <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+    </intent-filter>
+</receiver>
+
+<activity
+    android:name="org.mayweb.streamix.live.SportReminderAlertActivity"
+    android:exported="false"
+    android:excludeFromRecents="true"
+    android:launchMode="singleTask"
+    android:taskAffinity=""
+    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+
+
+<!-- Initializes/schedules the background updater -->
+<provider
+    android:name=".StreamixUpdateInitProvider"
+    android:authorities="org.mayweb.streamix.streamix-update-init"
+    android:exported="false"
+    android:initOrder="90" />
+
+
+<!-- Gives Android installer temporary access to the verified APK -->
+<provider
+    android:name="androidx.core.content.FileProvider"
+    android:authorities="org.mayweb.streamix.update-files"
+    android:exported="false"
+    android:grantUriPermissions="true">
+
+    <meta-data
+        android:name="android.support.FILE_PROVIDER_PATHS"
+        android:resource="@xml/streamix_update_file_paths" />
+</provider>
+
+
+<!-- Offline phone -> TV downloaded-file streaming -->
+<service
+    android:name=".StreamixLocalCastService"
+    android:exported="false"
+    android:foregroundServiceType="dataSync" />
+
+<service android:name=".StreamixShareService"
+    android:exported="false"
+    android:foregroundServiceType="dataSync"/>
+
+<!-- Periodic background update checker -->
+<service
+    android:name=".StreamixUpdateJobService"
+    android:permission="android.permission.BIND_JOB_SERVICE"
+    android:exported="false" />
+
+
+<!-- Receives Android DownloadManager completion for the APK -->
+<receiver
+    android:name=".StreamixUpdateDownloadReceiver"
+    android:exported="false">
+
+    <intent-filter>
+        <action android:name="android.intent.action.DOWNLOAD_COMPLETE" />
+    </intent-filter>
+</receiver>
+
+        <!-- Android 14+ user-initiated download job. -->
+        <service
+            android:name=".StreamixDownloadJobService"
+            android:permission="android.permission.BIND_JOB_SERVICE"
+            android:exported="false" />
+
+        <!-- Fallback for older Android versions / vendor UIDT failures. -->
+        <service
+            android:name=".StreamixDownloadForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+            
+<service
+    android:name=".torrent.TorrServerService"
+    android:exported="false"
+    android:stopWithTask="false"
+    android:foregroundServiceType="dataSync" />
+ 
+ 
+ <service
+    android:name=".StreamixFirebaseMessagingService"
+    android:exported="false">
+
+    <intent-filter>
+        <action
+            android:name="com.google.firebase.MESSAGING_EVENT" />
+    </intent-filter>
+
+</service>
+
+<service
+    android:name=".StreamixMultiPosterJobService"
+    android:permission="android.permission.BIND_JOB_SERVICE"
+    android:exported="false" />
+    
+<meta-data
+    android:name="firebase_messaging_auto_init_enabled"
+    android:value="true" />
+
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_channel_id"
+    android:value="streamix_recommendations" />
+
+<meta-data
+    android:name="com.google.firebase.messaging.default_notification_icon"
+    android:resource="@mipmap/ic_launcher" />
+	</application>
+<uses-feature
+    android:name="android.software.leanback"
+    android:required="false" />
+
+<uses-feature
+    android:name="android.hardware.touchscreen"
+    android:required="false" />
+
+           
+<uses-feature
+    android:name="android.hardware.camera.any"
+    android:required="false" />
+</manifest>

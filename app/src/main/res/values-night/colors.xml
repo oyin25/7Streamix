@@ -1,0 +1,44 @@
+<resources>
+    <color name="colorPrimary">#6076AC</color>
+    <color name="colorPrimaryDark">#6076AC</color>
+    <color name="colorAccent">#6076AC</color>
+    <color name="colorControlHighlight">#D9E2FF</color>
+    <color name="colorControlNormal">#0600FE</color>
+    <color name="netflix_red">#E50914</color>
+    <color name="bg_black">#141414</color>
+    <color name="bg_black_secondary">#000000</color>
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_gray">#B3B3B3</color>
+    <color name="badge_red">#E50914</color>
+    <color name="overlay_dark">#CC000000</color>
+    <color name="overlay_light">#80000000</color>
+    <color name="button_info_bg">#4D4D4D</color>
+    <color name="transparent">#00000000</color>
+    <color name="color_bg">#000000</color>
+    <color name="color_surface">#F0F0F2</color>
+    <!--Accent / States-->
+    <color name="color_card">#F4F4F7</color>
+    <color name="active_color">#D5EA32</color>
+    <color name="color_text_primary">#252525</color>
+    <color name="color_text_secondary">#636363</color>
+    <color name="color_text_muted">#9E9E9E</color>
+    <color name="color_accent">#10b981</color>
+    <color name="color_success">#4CAF50</color>
+    <color name="color_success_bg">#C8E6C9</color>
+    <color name="color_divider">#E0E0E0</color>
+    <color name="status">#F8FAFF</color>
+    <color name="nav">#FFFFFF</color>
+    <color name="purple_primary">#8A2BE2</color>
+    <color name="purple_primary_pressed">#701FC4</color>
+    <color name="white">#FFFFFF</color>
+    <color name="tv_surface_background">#000000</color>
+    <color name="app_color">#D5EA32</color>
+    <color name="app_stroke">#F4FF81</color>
+    <color name="button_color">#4A4A4A</color>
+    <color name="button_stroke">#5A5A5A</color>
+    <color name="streamix">#FFFFFF</color>
+    <color name="black">#1A1A1A</color>
+    <color name="player_dialog">#000000</color>
+    <color name="streamix_tv_background">#000000</color>
+    <color name="streamix_tv_accent">#FFC107</color>
+</resources>

@@ -1,0 +1,327 @@
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/downloadRoot"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#000000">
+	<androidx.core.widget.NestedScrollView
+		android:id="@+id/downloadScroll"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:paddingBottom="128dp"
+		android:fillViewport="true"
+		android:clipToPadding="false"
+		android:scrollbars="none"
+		android:overScrollMode="never">
+		<LinearLayout
+			android:id="@+id/downloadContent"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:orientation="vertical">
+			<FrameLayout
+				android:id="@+id/downloadHero"
+				android:layout_width="match_parent"
+				android:layout_height="340dp">
+				<ImageView
+					android:id="@+id/downloadBackdropImage"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:background="#111111"
+					android:src="@drawable/streamix_overlay_1"
+					android:scaleType="centerCrop"
+					android:contentDescription="Downloadartwork" />
+				<View
+					android:id="@+id/downloadHeroBlend"
+					android:layout_width="match_parent"
+					android:layout_height="match_parent"
+					android:background="@drawable/download_hero_blend"
+					android:importantForAccessibility="no" />
+				<ImageView
+					android:id="@+id/downloadBackButton"
+					android:layout_width="46dp"
+					android:layout_height="46dp"
+					android:layout_marginTop="30dp"
+					android:padding="12dp"
+					android:background="@drawable/bg_button_info"
+					android:src="@drawable/icon_arrow_back_ios_round"
+					android:scaleType="centerInside"
+					android:layout_gravity="top|start"
+					android:layout_marginStart="16dp"
+					android:contentDescription="Back"
+					android:focusable="true"
+					app:tint="@android:color/white" />
+				<LinearLayout
+					android:id="@+id/downloadHeroContent"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:paddingBottom="24dp"
+					android:orientation="vertical"
+					android:layout_gravity="bottom"
+					android:paddingStart="20dp"
+					android:paddingEnd="20dp">
+					<TextView
+						android:id="@+id/downloadEyebrow"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="DOWNLOAD"
+						android:textSize="11sp"
+						android:textStyle="bold"
+						android:textColor="#D5EA32"
+						android:letterSpacing="0.14" />
+					<TextView
+						android:id="@+id/downloadTitle"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="8dp"
+						android:text="Preparing title"
+						android:textSize="28sp"
+						android:textStyle="bold"
+						android:textColor="#FFFFFF"
+						android:fontFamily="sans-serif-condensed"
+						android:maxLines="2"
+						android:ellipsize="end" />
+					<TextView
+						android:id="@+id/downloadSubtitle"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="6dp"
+						android:textSize="13sp"
+						android:textColor="#D2D2D2"
+						android:maxLines="2"
+						android:ellipsize="end" />
+					<TextView
+						android:id="@+id/downloadMeta"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="8dp"
+						android:textSize="12sp"
+						android:textColor="#AFAFAF"
+						android:maxLines="1"
+						android:ellipsize="end" />
+				</LinearLayout>
+			</FrameLayout>
+			<LinearLayout
+				android:id="@+id/downloadQualitySection"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingTop="22dp"
+				android:orientation="vertical"
+				android:paddingStart="20dp"
+				android:paddingEnd="20dp">
+				<TextView
+					android:id="@+id/downloadQualityTitle"
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Choose quality"
+					android:textSize="21sp"
+					android:textStyle="bold"
+					android:textColor="#FFFFFF" />
+				<TextView
+					android:id="@+id/downloadQualitySubtitle"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="5dp"
+					android:text="Available files and sizes will appear after Streamix checks the source."
+					android:textSize="12sp"
+					android:textColor="#9F9F9F"
+					android:lineSpacingExtra="2dp" />
+				<LinearLayout
+					android:id="@+id/downloadScanningCard"
+					android:layout_width="match_parent"
+					android:layout_height="58dp"
+					android:layout_marginTop="18dp"
+					android:background="@drawable/bg_button_info"
+					android:gravity="center_vertical"
+					android:orientation="horizontal"
+					android:paddingStart="16dp"
+					android:paddingEnd="16dp"
+					android:visibility="visible">
+					<org.mayweb.streamix.SkeletonShimmerView
+						android:id="@+id/downloadScanningDot"
+						android:layout_width="28dp"
+						android:layout_height="28dp"
+						android:background="@drawable/bg_skeleton_round"
+						android:clipToOutline="true" />
+					<LinearLayout
+						android:id="@+id/linear6"
+						android:layout_width="0dp"
+						android:layout_height="wrap_content"
+						android:orientation="vertical"
+						android:layout_weight="1"
+						android:layout_marginStart="14dp">
+						<TextView
+							android:id="@+id/downloadStatusText"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:text="Checking available qualities…"
+							android:textSize="13sp"
+							android:textStyle="bold"
+							android:textColor="#FFFFFF" />
+						<TextView
+							android:id="@+id/downloadStatusSubtext"
+							android:layout_width="match_parent"
+							android:layout_height="wrap_content"
+							android:layout_marginTop="3dp"
+							android:text="File sizes are verified before download."
+							android:textSize="11sp"
+							android:textColor="#929292" />
+					</LinearLayout>
+				</LinearLayout>
+				<LinearLayout
+					android:id="@+id/downloadQualitySkeleton"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="14dp"
+					android:orientation="vertical"
+					android:visibility="visible">
+					<org.mayweb.streamix.SkeletonShimmerView
+						android:id="@+id/skeleton_shimmer_view7"
+						android:layout_width="match_parent"
+						android:layout_height="74dp"
+						android:background="@drawable/bg_skeleton_round"
+						android:clipToOutline="true" />
+					<org.mayweb.streamix.SkeletonShimmerView
+						android:id="@+id/skeleton_shimmer_view8"
+						android:layout_width="match_parent"
+						android:layout_height="74dp"
+						android:layout_marginTop="10dp"
+						android:background="@drawable/bg_skeleton_round"
+						android:clipToOutline="true" />
+					<org.mayweb.streamix.SkeletonShimmerView
+						android:id="@+id/skeleton_shimmer_view9"
+						android:layout_width="match_parent"
+						android:layout_height="74dp"
+						android:layout_marginTop="10dp"
+						android:background="@drawable/bg_skeleton_round"
+						android:clipToOutline="true" />
+				</LinearLayout>
+				<androidx.recyclerview.widget.RecyclerView
+					android:id="@+id/downloadOptionsRecyclerView"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="14dp"
+					android:clipToPadding="false"
+					android:nestedScrollingEnabled="false"
+					android:overScrollMode="never"
+					android:visibility="invisible"
+					android:alpha="0" />
+				<LinearLayout
+					android:id="@+id/downloadEmptyState"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="24dp"
+					android:paddingTop="22dp"
+					android:paddingBottom="22dp"
+					android:gravity="center_horizontal|center_vertical"
+					android:orientation="vertical"
+					android:visibility="gone">
+					<TextView
+						android:id="@+id/downloadEmptyTitle"
+						android:layout_width="wrap_content"
+						android:layout_height="wrap_content"
+						android:text="No downloadable file found"
+						android:textSize="16sp"
+						android:textStyle="bold"
+						android:textColor="#FFFFFF" />
+					<TextView
+						android:id="@+id/downloadEmptyMessage"
+						android:layout_width="match_parent"
+						android:layout_height="wrap_content"
+						android:layout_marginTop="6dp"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="This title may still be stream-only on the selected source."
+						android:textSize="12sp"
+						android:textColor="#8F8F8F" />
+					<TextView
+						android:id="@+id/downloadRetryButton"
+						android:layout_width="wrap_content"
+						android:layout_height="42dp"
+						android:layout_marginTop="16dp"
+						android:background="@drawable/bg_button_info"
+						android:gravity="center_horizontal|center_vertical"
+						android:text="Try again"
+						android:textSize="13sp"
+						android:textStyle="bold"
+						android:textColor="#FFFFFF"
+						android:paddingStart="20dp"
+						android:paddingEnd="20dp"
+						android:focusable="true" />
+				</LinearLayout>
+				<TextView
+					android:id="@+id/downloadLegalNotice"
+					android:layout_width="match_parent"
+					android:layout_height="wrap_content"
+					android:layout_marginTop="20dp"
+					android:text="Downloads are available only when the selected source permits a direct, non-DRM file."
+					android:textSize="10sp"
+					android:textColor="#666666"
+					android:lineSpacingExtra="2dp" />
+			</LinearLayout>
+		</LinearLayout>
+	</androidx.core.widget.NestedScrollView>
+	<LinearLayout
+		android:id="@+id/downloadBottomBar"
+		android:layout_width="match_parent"
+		android:layout_height="104dp"
+		android:paddingTop="14dp"
+		android:paddingBottom="14dp"
+		android:background="#0B0B0B"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:layout_gravity="bottom"
+		android:paddingStart="20dp"
+		android:paddingEnd="20dp">
+		<LinearLayout
+			android:id="@+id/linear10"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:layout_weight="1">
+			<TextView
+				android:id="@+id/downloadStorageLabel"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:text="Storage"
+				android:textSize="10sp"
+				android:textColor="#8D8D8D" />
+			<TextView
+				android:id="@+id/downloadSelectedSize"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="3dp"
+				android:text="Select a quality"
+				android:textSize="13sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF" />
+		</LinearLayout>
+		<LinearLayout
+			android:id="@+id/downloadActionButton"
+			android:layout_width="150dp"
+			android:layout_height="50dp"
+			android:background="@drawable/bg_button_play"
+			android:gravity="center_horizontal|center_vertical"
+			android:orientation="horizontal"
+			android:enabled="false"
+			android:focusable="true"
+			android:alpha="0.45">
+			<ImageView
+				android:id="@+id/downloadActionIcon"
+				android:layout_width="20dp"
+				android:layout_height="20dp"
+				android:src="@drawable/ic_download_streamix"
+				android:scaleType="centerInside"
+				android:contentDescription="Download" />
+			<TextView
+				android:id="@+id/downloadActionText"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Download"
+				android:textSize="14sp"
+				android:textStyle="bold"
+				android:textColor="#111111"
+				android:layout_marginStart="8dp" />
+		</LinearLayout>
+	</LinearLayout>
+</FrameLayout>

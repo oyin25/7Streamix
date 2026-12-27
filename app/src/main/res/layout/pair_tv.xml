@@ -1,0 +1,154 @@
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/pairTvRoot"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	android:background="#000000">
+	<android.view.TextureView
+		android:id="@+id/pairTvPreview"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent" />
+	<View
+		android:id="@+id/pairTvCameraScrim"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:background="@drawable/bg_pair_camera_scrim" />
+	<LinearLayout
+		android:id="@+id/pairTvTopBar"
+		android:layout_width="match_parent"
+		android:layout_height="78dp"
+		android:paddingTop="20dp"
+		android:gravity="center_vertical"
+		android:orientation="horizontal"
+		android:paddingStart="18dp"
+		android:paddingEnd="18dp">
+		<TextView
+			android:id="@+id/pairTvBack"
+			android:layout_width="42dp"
+			android:layout_height="42dp"
+			android:background="@drawable/bg_streamix_secondary"
+			android:gravity="center_horizontal|center_vertical"
+			android:text="‹"
+			android:textSize="30sp"
+			android:textColor="#FFFFFF"
+			android:focusable="true" />
+		<LinearLayout
+			android:id="@+id/linear3"
+			android:layout_width="0dp"
+			android:layout_height="wrap_content"
+			android:orientation="vertical"
+			android:layout_weight="1"
+			android:layout_marginStart="12dp">
+			<TextView
+				android:id="@+id/pairTvTitle"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:text="Connect a TV"
+				android:textSize="20sp"
+				android:textStyle="bold"
+				android:textColor="#FFFFFF" />
+			<TextView
+				android:id="@+id/pairTvSubtitle"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content"
+				android:layout_marginTop="2dp"
+				android:text="Scan the QR code shown on your TV"
+				android:textSize="10sp"
+				android:textColor="#B7B7BC" />
+		</LinearLayout>
+	</LinearLayout>
+	<FrameLayout
+		android:id="@+id/pairTvScannerFrame"
+		android:layout_width="256dp"
+		android:layout_height="256dp"
+		android:background="@drawable/bg_pair_scan_frame"
+		android:layout_gravity="center_horizontal|center_vertical" />
+	<TextView
+		android:id="@+id/pairTvScanStatus"
+		android:layout_width="wrap_content"
+		android:layout_height="34dp"
+		android:layout_marginTop="164dp"
+		android:background="@drawable/bg_streamix_chip"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="Starting camera…"
+		android:textSize="10sp"
+		android:textStyle="bold"
+		android:textColor="#D5EA32"
+		android:layout_gravity="center_horizontal|center_vertical"
+		android:paddingStart="12dp"
+		android:paddingEnd="12dp" />
+	<LinearLayout
+		android:id="@+id/pairTvBottomCard"
+		android:layout_width="match_parent"
+		android:layout_height="wrap_content"
+		android:paddingTop="16dp"
+		android:paddingBottom="22dp"
+		android:background="@drawable/bg_streamix_panel"
+		android:orientation="vertical"
+		android:layout_gravity="bottom"
+		android:paddingStart="18dp"
+		android:paddingEnd="18dp">
+		<TextView
+			android:id="@+id/pairTvCodeLabel"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="Or enter the TV code"
+			android:textSize="13sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF" />
+		<TextView
+			android:id="@+id/textview2"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="3dp"
+			android:text="Use the 6-digit code shown on the Streamix TV login screen."
+			android:textSize="9sp"
+			android:textColor="#77777D" />
+		<LinearLayout
+			android:id="@+id/linear4"
+			android:layout_width="match_parent"
+			android:layout_height="48dp"
+			android:layout_marginTop="11dp"
+			android:orientation="horizontal">
+			<EditText
+				android:id="@+id/pairTvCodeInput"
+				android:layout_width="0dp"
+				android:layout_height="48dp"
+				android:background="@drawable/bg_streamix_input"
+				android:gravity="center_vertical"
+				android:textSize="15sp"
+				android:textColor="#FFFFFF"
+				android:hint="123456"
+				android:textColorHint="#66666C"
+				android:singleLine="true"
+				android:layout_weight="1"
+				android:inputType="number"
+				android:digits="0123456789"
+				android:maxLength="6"
+				android:letterSpacing="0.10" />
+			<TextView
+				android:id="@+id/pairTvConnectButton"
+				android:layout_width="104dp"
+				android:layout_height="48dp"
+				android:background="@drawable/bg_streamix_primary"
+				android:gravity="center_horizontal|center_vertical"
+				android:text="Connect"
+				android:textSize="11sp"
+				android:textStyle="bold"
+				android:textColor="#111111"
+				android:layout_marginStart="9dp"
+				android:focusable="true" />
+		</LinearLayout>
+		<TextView
+			android:id="@+id/pairTvPrivacyNote"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="11dp"
+			android:text="The QR contains only a temporary pairing token. Your Streamix password is never shared with the TV."
+			android:textColor="#66666C"
+			android:textSize="8.5sp"
+			android:lineSpacingExtra="2dp" />
+	</LinearLayout>
+</FrameLayout>

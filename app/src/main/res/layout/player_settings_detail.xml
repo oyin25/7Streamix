@@ -1,0 +1,23 @@
+<FrameLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent">
+	<ScrollView
+		android:id="@+id/player_settings_detail_scroll"
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:fillViewport="false"
+		android:scrollbars="none"
+		android:overScrollMode="never"
+		android:focusable="false">
+		<LinearLayout
+			android:id="@+id/player_settings_detail_list"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:paddingTop="8dp"
+			android:paddingBottom="24dp"
+			android:orientation="vertical" />
+	</ScrollView>
+</FrameLayout>

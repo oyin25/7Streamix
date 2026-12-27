@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/providerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- =========================================================
+         REAL PROVIDER PAGE
+         ========================================================= -->
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/providerScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:visibility="invisible"
+        android:alpha="0">
+
+        <LinearLayout
+            android:id="@+id/providerContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="48dp">
+
+            <!-- =================================================
+                 CINEMATIC PROVIDER HERO
+                 ================================================= -->
+
+            <FrameLayout
+                android:id="@+id/providerHero"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tv_hero_height">
+
+                <ImageView
+                    android:id="@+id/providerHeroBackdrop"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#000000"
+                    android:src="@drawable/streamix_overlay_1"
+                    android:scaleType="centerCrop"
+                    android:contentDescription="Featured title backdrop"
+                    android:focusable="false" />
+
+                <!-- Java can tint/theme this per provider -->
+                <View
+                    android:id="@+id/providerThemeGlow"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no" />
+
+                <!-- Full cinematic blend into black -->
+                <View
+                    android:id="@+id/providerHeroDarkOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/tv_hero_gradient_overlay"
+                    android:importantForAccessibility="no" />
+
+                <!-- =================================================
+                     PROVIDER LOGO BAR
+                     ================================================= -->
+
+                <FrameLayout
+                    android:id="@+id/providerTopBar"
+                    android:layout_width="match_parent"
+                    android:layout_height="118dp"
+                    android:layout_gravity="top"
+                    android:paddingStart="@dimen/tv_content_padding_horizontal"
+                    android:paddingTop="28dp"
+                    android:paddingEnd="@dimen/tv_content_padding_horizontal">
+
+                    <ImageView
+                        android:id="@+id/providerLogo"
+                        android:layout_width="230dp"
+                        android:layout_height="72dp"
+                        android:layout_gravity="center_horizontal|top"
+                        android:src="@drawable/default_image"
+                        android:scaleType="fitCenter"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="Provider logo"
+                        android:focusable="false" />
+
+                </FrameLayout>
+
+                <!-- =================================================
+                     FEATURED TITLE INFO
+                     ================================================= -->
+
+                <LinearLayout
+                    android:id="@+id/providerHeroInfo"
+                    android:layout_width="@dimen/tv_hero_content_max_width"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                    android:layout_marginBottom="@dimen/tv_content_padding_vertical"
+                    android:gravity="start"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/providerHeroRankLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FEATURED"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#D5EA32"
+                        android:letterSpacing="0.14"
+                        android:visibility="gone"
+                        android:focusable="false" />
+
+                    <TextView
+                        android:id="@+id/providerHeroTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="start|center_vertical"
+                        android:textSize="@dimen/tv_hero_title_size"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="sans-serif-black"
+                        android:maxLines="2"
+                        android:ellipsize="end"
+                        android:shadowColor="#CC000000"
+                        android:shadowRadius="7"
+                        android:shadowDx="0"
+                        android:shadowDy="2"
+                        android:focusable="false" />
+
+                    <LinearLayout
+                        android:id="@+id/providerHeroMetaRow"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/providerHeroYear"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="#E0E0E0"
+                            android:focusable="false" />
+
+                        <TextView
+                            android:id="@+id/textview4"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="•"
+                            android:textSize="14sp"
+                            android:textColor="#9A9A9A"
+                            android:visibility="gone"
+                            android:focusable="false" />
+
+                        <TextView
+                            android:id="@+id/providerHeroCertification"
+                            android:layout_width="wrap_content"
+                            android:layout_height="28dp"
+                            android:background="@drawable/bg_detail_glass_badge"
+                            android:gravity="center"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="#FFFFFF"
+                            android:visibility="gone"
+                            android:focusable="false" />
+
+                        <TextView
+                            android:id="@+id/providerHeroMetaSeparator2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:text="•"
+                            android:textSize="14sp"
+                            android:textColor="#9A9A9A"
+                            android:visibility="gone"
+                            android:focusable="false" />
+
+                        <TextView
+                            android:id="@+id/providerHeroGenre"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textSize="14sp"
+                            android:textColor="#E0E0E0"
+                            android:visibility="gone"
+                            android:focusable="false" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/providerHeroDescription"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="start"
+                        android:textSize="@dimen/tv_hero_description_size"
+                        android:textColor="#F0F0F0"
+                        android:maxLines="3"
+                        android:ellipsize="end"
+                        android:lineSpacingExtra="3dp"
+                        android:shadowColor="#B3000000"
+                        android:shadowRadius="4"
+                        android:shadowDx="0"
+                        android:shadowDy="1"
+                        android:focusable="false" />
+
+                    <LinearLayout
+                        android:id="@+id/providerHeroButtons"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/tv_button_height"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/providerPlayButton"
+                            android:layout_width="170dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginEnd="14dp"
+                            android:background="@drawable/tv_button_primary_selector"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="24dp"
+                            android:paddingEnd="24dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusRight="@id/providerMyListButton">
+
+                            <ImageView
+                                android:id="@+id/imageview2"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginEnd="9dp"
+                                android:src="@drawable/play"
+                                android:scaleType="fitCenter"
+                                android:contentDescription="Play"
+                                android:focusable="false"
+                                app:tint="@color/black" />
+
+                            <TextView
+                                android:id="@+id/textview5"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Play"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#111111"
+                                android:focusable="false" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/providerMyListButton"
+                            android:layout_width="170dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/tv_button_secondary_selector"
+                            android:gravity="center"
+                            android:orientation="horizontal"
+                            android:paddingStart="22dp"
+                            android:paddingEnd="22dp"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:focusableInTouchMode="false"
+                            android:nextFocusLeft="@id/providerPlayButton">
+
+                            <TextView
+                                android:id="@+id/textview6"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="9dp"
+                                android:text="+"
+                                android:textSize="26sp"
+                                android:textColor="#FFFFFF"
+                                android:focusable="false" />
+
+                            <TextView
+                                android:id="@+id/providerMyListText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="My List"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#FFFFFF"
+                                android:focusable="false" />
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- =================================================
+                 POPULAR TODAY / TOP 10
+                 ================================================= -->
+
+            <LinearLayout
+                android:id="@+id/providerTop10Section"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/providerTop10Title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                    android:text="Popular Today"
+                    android:textSize="@dimen/tv_section_title_size"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:focusable="false" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/providerTop10RecyclerView"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/tv_row_height"
+                    android:layout_marginTop="14dp"
+                    android:paddingStart="@dimen/tv_content_padding_horizontal"
+                    android:paddingEnd="@dimen/tv_content_padding_horizontal"
+                    android:clipToPadding="false"
+                    android:clipChildren="false"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never"
+                    android:scrollbars="none"
+                    android:focusable="false"
+                    android:descendantFocusability="afterDescendants"
+                    tools:listitem="@layout/item_top_rank_movie" />
+
+            </LinearLayout>
+
+            <!-- =================================================
+                 PROVIDER-SPECIFIC ROWS
+                 ================================================= -->
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/providerRowsRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:paddingStart="@dimen/tv_content_padding_horizontal"
+                android:paddingBottom="24dp"
+                android:clipToPadding="false"
+                android:clipChildren="false"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never"
+                android:scrollbars="none"
+                android:focusable="false"
+                android:descendantFocusability="afterDescendants"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                tools:listitem="@layout/item_movie_row" />
+
+            <TextView
+                android:id="@+id/providerAttribution"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:paddingStart="@dimen/tv_content_padding_horizontal"
+                android:paddingTop="8dp"
+                android:paddingEnd="@dimen/tv_content_padding_horizontal"
+                android:paddingBottom="26dp"
+                android:gravity="center"
+                android:text="Streaming availability data provided by JustWatch."
+                android:textSize="11sp"
+                android:textColor="#7D7D7D"
+                android:visibility="gone"
+                android:focusable="false" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+    <!-- =========================================================
+         INITIAL PROVIDER TV SKELETON
+
+         IDs/types intentionally match the mobile XML so
+         Sketchware ViewBinding can bind either resource variant.
+         ========================================================= -->
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/providerSkeletonScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:fillViewport="true"
+        android:clipToPadding="false"
+        android:scrollbars="none"
+        android:overScrollMode="never"
+        android:visibility="visible"
+        android:alpha="1">
+
+        <LinearLayout
+            android:id="@+id/linear29"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="48dp">
+
+            <!-- HERO SKELETON -->
+            <FrameLayout
+                android:id="@+id/frame_layout30"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tv_hero_height">
+
+                <org.mayweb.streamix.SkeletonShimmerView
+                    android:id="@+id/skeleton_shimmer_view31"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:focusable="false"
+                    android:clickable="false" />
+
+                <View
+                    android:id="@+id/view32"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/tv_hero_gradient_overlay"
+                    android:importantForAccessibility="no" />
+
+                <org.mayweb.streamix.SkeletonShimmerView
+                    android:id="@+id/skeleton_shimmer_view33"
+                    android:layout_width="210dp"
+                    android:layout_height="58dp"
+                    android:layout_gravity="center_horizontal|top"
+                    android:layout_marginTop="32dp"
+                    android:background="@drawable/bg_skeleton_round"
+                    android:clipToOutline="true" />
+
+                <LinearLayout
+                    android:id="@+id/linear35"
+                    android:layout_width="@dimen/tv_hero_content_max_width"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|start"
+                    android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                    android:layout_marginBottom="@dimen/tv_content_padding_vertical"
+                    android:gravity="start"
+                    android:orientation="vertical">
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view36"
+                        android:layout_width="140dp"
+                        android:layout_height="14dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view37"
+                        android:layout_width="360dp"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="15dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view38"
+                        android:layout_width="270dp"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="7dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view39"
+                        android:layout_width="210dp"
+                        android:layout_height="16dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view40"
+                        android:layout_width="match_parent"
+                        android:layout_height="15dp"
+                        android:layout_marginTop="18dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view41"
+                        android:layout_width="470dp"
+                        android:layout_height="15dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view42"
+                        android:layout_width="340dp"
+                        android:layout_height="15dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <LinearLayout
+                        android:id="@+id/linear43"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/tv_button_height"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view44"
+                            android:layout_width="170dp"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                        <org.mayweb.streamix.SkeletonShimmerView
+                            android:id="@+id/skeleton_shimmer_view45"
+                            android:layout_width="170dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginStart="14dp"
+                            android:background="@drawable/bg_skeleton_round"
+                            android:clipToOutline="true" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </FrameLayout>
+
+            <!-- TOP 10 SKELETON TITLE -->
+            <org.mayweb.streamix.SkeletonShimmerView
+                android:id="@+id/skeleton_shimmer_view46"
+                android:layout_width="220dp"
+                android:layout_height="26dp"
+                android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_skeleton_round"
+                android:clipToOutline="true" />
+
+            <!-- TOP 10 SKELETON ROW -->
+            <HorizontalScrollView
+                android:id="@+id/hscroll3"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tv_row_height"
+                android:layout_marginTop="16dp"
+                android:fillViewport="false"
+                android:clipToPadding="false"
+                android:scrollbars="none"
+                android:overScrollMode="never"
+                android:focusable="false">
+
+                <LinearLayout
+                    android:id="@+id/linear47"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/tv_content_padding_horizontal"
+                    android:paddingEnd="@dimen/tv_content_padding_horizontal">
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view48"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view49"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view50"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeletonRow1Item4"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+            <!-- ROW 2 -->
+            <org.mayweb.streamix.SkeletonShimmerView
+                android:id="@+id/skeleton_shimmer_view51"
+                android:layout_width="250dp"
+                android:layout_height="26dp"
+                android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_skeleton_round"
+                android:clipToOutline="true" />
+
+            <HorizontalScrollView
+                android:id="@+id/hscroll4"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tv_row_height"
+                android:layout_marginTop="16dp"
+                android:fillViewport="false"
+                android:clipToPadding="false"
+                android:scrollbars="none"
+                android:overScrollMode="never"
+                android:focusable="false">
+
+                <LinearLayout
+                    android:id="@+id/linear52"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/tv_content_padding_horizontal"
+                    android:paddingEnd="@dimen/tv_content_padding_horizontal">
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view53"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view54"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view55"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeleton_shimmer_view56"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+            <!-- ROW 3 -->
+            <org.mayweb.streamix.SkeletonShimmerView
+                android:id="@+id/skeletonRow3Title"
+                android:layout_width="220dp"
+                android:layout_height="26dp"
+                android:layout_marginStart="@dimen/tv_content_padding_horizontal"
+                android:layout_marginTop="26dp"
+                android:background="@drawable/bg_skeleton_round"
+                android:clipToOutline="true" />
+
+            <HorizontalScrollView
+                android:id="@+id/skeletonRow3Scroll"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tv_row_height"
+                android:layout_marginTop="16dp"
+                android:fillViewport="false"
+                android:clipToPadding="false"
+                android:scrollbars="none"
+                android:overScrollMode="never"
+                android:focusable="false">
+
+                <LinearLayout
+                    android:id="@+id/skeletonRow3Content"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="@dimen/tv_content_padding_horizontal"
+                    android:paddingEnd="@dimen/tv_content_padding_horizontal">
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeletonRow3Item1"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeletonRow3Item2"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                    <org.mayweb.streamix.SkeletonShimmerView
+                        android:id="@+id/skeletonRow3Item3"
+                        android:layout_width="@dimen/poster_width"
+                        android:layout_height="@dimen/poster_height"
+                        android:layout_marginStart="@dimen/poster_margin_end"
+                        android:background="@drawable/bg_skeleton_round"
+                        android:clipToOutline="true" />
+
+                </LinearLayout>
+
+            </HorizontalScrollView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+
+    <!-- =========================================================
+         FIXED BACK BUTTON
+         ========================================================= -->
+
+    <ImageView
+        android:id="@+id/providerBackButton"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="30dp"
+        android:padding="14dp"
+        android:background="@drawable/tv_button_secondary_selector"
+        android:src="@drawable/icon_arrow_back_ios_round"
+        android:scaleType="fitCenter"
+        android:contentDescription="Back"
+        android:clickable="true"
+        android:focusable="true"
+        android:focusableInTouchMode="false"
+        android:nextFocusDown="@id/providerPlayButton"
+        app:tint="@android:color/white" />
+
+</FrameLayout>

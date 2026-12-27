@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:minHeight="48dp" android:gravity="center_vertical"
+    android:paddingStart="14dp" android:paddingEnd="28dp" android:paddingTop="10dp" android:paddingBottom="10dp"
+    android:drawableEnd="@drawable/sx_profile_chevron_down" android:drawablePadding="8dp"
+    android:textColor="@color/sx_profile_text" android:textSize="16sp"
+    android:background="@color/sx_profile_surface" />

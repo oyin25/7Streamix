@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- New names only (sx_dome_*), so this file can be dropped in next to your existing values. -->
+<resources>
+    <!-- "Choose Your Profile" caption: white at ~72%, measured from the reference. -->
+    <color name="sx_dome_title">#B8FFFFFF</color>
+
+    <!-- Reference geometry, measured at 440dpi: tile 74dp, cell 115dp (gap 41dp). Both are only
+         ever used as upper bounds on top of your own StreamixProfileLayout sizing. -->
+    <dimen name="sx_dome_avatar_ref">74dp</dimen>
+    <dimen name="sx_dome_cell_max">115dp</dimen>
+
+    <string name="sx_dome_choose_title">Choose Your Profile</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Merge into your existing res/values/colors.xml.
+
+    streamix_tv_accent is a placeholder indigo — swap the hex for your real
+    brand accent if it differs. It's the only place the sidebar's focus color
+    is defined, so changing it here updates every focus/selection state at once.
+
+    Also: delete your existing flat "tv_sidebar_icon_tint" color entry — it's
+    been replaced by the state list at res/color/tv_sidebar_icon_tint.xml.
+-->
+<resources>
+    <color name="streamix_tv_accent">#6C63FF</color>
+</resources>

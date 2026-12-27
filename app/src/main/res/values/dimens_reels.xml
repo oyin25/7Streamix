@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="reel_margin_h">18dp</dimen>
+    <dimen name="reel_info_bottom">28dp</dimen>
+    <dimen name="reel_info_end">86dp</dimen>
+    <dimen name="reel_rail_margin_end">14dp</dimen>
+    <dimen name="reel_glass_button">44dp</dimen>
+    <dimen name="reel_rail_button">48dp</dimen>
+    <dimen name="reel_cta_height">50dp</dimen>
+    <dimen name="reel_chip_height">28dp</dimen>
+    <dimen name="reel_progress_height">2dp</dimen>
+    <dimen name="reel_sheet_padding">20dp</dimen>
+</resources>

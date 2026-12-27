@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Core surface -->
+    <color name="player_background">#FF000000</color>
+
+    <!-- Streamix amber accent -->
+    <color name="player_accent">#FFFFC107</color>
+    <color name="player_accent_soft">#33FFC107</color>
+    <color name="player_accent_end">#FFFFD54F</color>
+
+    <!-- Text -->
+    <color name="player_text_primary">#FFFFFFFF</color>
+    <color name="player_text_secondary">#CCFFFFFF</color>
+    <color name="player_text_tertiary">#80FFFFFF</color>
+
+    <!-- Scrims (gradient stops) -->
+    <color name="player_scrim_dark">#D9000000</color>
+    <color name="player_scrim_mid">#7A000000</color>
+    <color name="player_scrim_clear">#00000000</color>
+
+    <!-- Icon button glass background -->
+    <color name="player_glass_fill">#2B101010</color>
+    <color name="player_glass_stroke">#29FFC107</color>
+    <color name="player_glass_pressed">#26FFC107</color>
+
+    <!-- Seekbar -->
+    <color name="player_seek_track">#40FFFFFF</color>
+    <color name="player_seek_buffered">#73FFFFFF</color>
+
+    <!-- TV-specific -->
+    <color name="tv_focus_fill">#FFFFC107</color>
+    <color name="tv_focus_fill_soft">#1FFFFFFF</color>
+    <color name="tv_focus_ring">#FFFFFFFF</color>
+    <color name="tv_idle_fill">#1AFFFFFF</color>
+
+</resources>

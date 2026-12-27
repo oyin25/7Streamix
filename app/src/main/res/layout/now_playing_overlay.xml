@@ -1,0 +1,57 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/nowPlayingBadge"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content"
+	android:layout_gravity="top|start"
+	android:layout_marginStart="22dp"
+	android:layout_marginTop="26dp"
+	android:orientation="horizontal"
+	android:gravity="center_vertical"
+	android:alpha="0"
+	android:translationX="-40dp"
+	android:visibility="invisible"
+	android:clickable="false"
+	android:focusable="false">
+	<View
+		android:id="@+id/view3"
+		android:layout_width="3dp"
+		android:layout_height="44dp"
+		android:background="#D5EA32"
+		android:focusable="false" />
+	<LinearLayout
+		android:id="@+id/linear4"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:gravity="start|center_vertical"
+		android:layout_marginStart="11dp">
+		<TextView
+			android:id="@+id/nowPlayingTitleText"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="Deep Water"
+			android:textSize="15sp"
+			android:textStyle="bold"
+			android:textColor="#FFFFFF"
+			android:maxLines="1"
+			android:ellipsize="end"
+			android:maxWidth="300dp"
+			android:focusable="false" />
+		<TextView
+			android:id="@+id/nowPlayingRatingText"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="3dp"
+			android:text="R • 2022 • 1080p"
+			android:textSize="11sp"
+			android:textColor="#B5B5BC"
+			android:maxLines="1"
+			android:ellipsize="end"
+			android:maxWidth="340dp"
+			android:letterSpacing="0.02"
+			android:focusable="false" />
+	</LinearLayout>
+</LinearLayout>

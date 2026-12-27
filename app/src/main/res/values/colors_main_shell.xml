@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="main_surface_background">#0A0A0D</color>
+    <color name="main_sidebar_bg_top">#F0131822</color>
+    <color name="main_sidebar_bg_mid">#E50D1119</color>
+    <color name="main_sidebar_bg_bottom">#FA090A0D</color>
+    <color name="main_sidebar_inner_stroke">#24FFFFFF</color>
+    <color name="main_sidebar_icon_muted">#95A0AF</color>
+    <color name="main_sidebar_text_muted">#95A0AF</color>
+    <color name="main_sidebar_icon_focused">#FFFFFF</color>
+    <color name="main_sidebar_text_focused">#FFFFFF</color>
+    <color name="main_sidebar_icon_selected">#0A0A0D</color>
+    <color name="main_sidebar_text_selected">#0A0A0D</color>
+    <color name="main_sidebar_item_selected_fill">@color/active_color</color>
+    <color name="main_sidebar_item_focused_fill">#221D2330</color>
+    <color name="main_sidebar_item_focused_stroke">#80D5EA32</color>
+    <color name="main_sidebar_item_selected_stroke">#99FFFFFF</color>
+    <color name="main_sidebar_logo_outer">#D5EA32</color>
+    <color name="main_sidebar_logo_inner">#132433</color>
+    <color name="main_sidebar_logo_symbol">#FFFFFF</color>
+</resources>

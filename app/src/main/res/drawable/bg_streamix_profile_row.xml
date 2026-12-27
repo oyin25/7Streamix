@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Surface 2 — individual rows/tiles inside a panel. Slightly
+  lighter than the panel so it reads as "raised," no border
+  (avoids a double-border nested-box look).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+	android:shape="rectangle">
+	<solid android:color="#1C1C20" />
+	<corners android:radius="14dp" />
+</shape>

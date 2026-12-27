@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Unique resource names so this file can be dropped beside your existing colors.xml. -->
+    <color name="streamix_mpvex_accent">#D5EA32</color>
+    <color name="streamix_mpvex_text_secondary">#C7CBC1</color>
+    <color name="streamix_mpvex_text_muted">#959B90</color>
+    <color name="streamix_mpvex_seek_unplayed">#4DD5EA32</color>
+    <color name="streamix_mpvex_seek_buffered">#70FFFFFF</color>
+</resources>

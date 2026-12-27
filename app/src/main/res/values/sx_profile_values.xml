@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sx_profile_canvas">#121212</color>
+    <color name="sx_profile_surface">#202023</color>
+    <color name="sx_profile_text">#F5F5F5</color>
+    <color name="sx_profile_muted">#C2C2C2</color>
+    <color name="sx_profile_subtle">#AAAAAA</color>
+    <color name="sx_profile_accent">#D5EA32</color>
+    <string name="sx_profile_brand">Streamix</string>
+    <string name="sx_profile_choose_title">Who is watching?</string>
+    <string name="sx_profile_subtitle">Your favourites. Your place to pick up where you left off.</string>
+    <string name="sx_profile_footer">A different experience for everyone.</string>
+    <string name="sx_profile_back_label">Back to Streamix</string>
+    <string name="sx_profile_kids">KIDS</string>
+    <dimen name="sx_profile_screen_padding">16dp</dimen>
+    <dimen name="sx_profile_content_padding">28dp</dimen>
+    <dimen name="sx_profile_title_size">32sp</dimen>
+    <dimen name="sx_profile_grid_gap">28dp</dimen>
+    <dimen name="sx_profile_avatar_max">164dp</dimen>
+    <!-- Optional artwork copy from the supplied activity is intentionally absent. -->
+    <item name="txt_hero_eyebrow" type="id" />
+    <item name="txt_hero_headline" type="id" />
+</resources>

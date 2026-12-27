@@ -1,0 +1,29 @@
+<LinearLayout
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:layout_width="wrap_content"
+	android:layout_height="wrap_content"
+	android:layout_marginEnd="9dp"
+	android:orientation="horizontal"
+	android:focusable="true"
+	android:focusableInTouchMode="false"
+	android:clickable="true"
+	android:descendantFocusability="blocksDescendants">
+	<TextView
+		android:id="@+id/providerChipText"
+		android:layout_width="wrap_content"
+		android:layout_height="38dp"
+		android:background="@drawable/bg_provider_chip"
+		android:gravity="center_horizontal|center_vertical"
+		android:text="Netflix"
+		android:textSize="13sp"
+		android:textStyle="bold"
+		android:textColor="#FFFFFF"
+		android:singleLine="true"
+		android:clickable="false"
+		android:paddingStart="16dp"
+		android:paddingEnd="16dp"
+		android:duplicateParentState="true"
+		android:focusable="false" />
+</LinearLayout>

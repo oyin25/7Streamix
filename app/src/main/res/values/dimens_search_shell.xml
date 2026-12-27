@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="search_content_padding_start">20dp</dimen>
+    <dimen name="search_content_padding_top">24dp</dimen>
+    <dimen name="search_content_padding_end">20dp</dimen>
+    <dimen name="search_content_padding_bottom">28dp</dimen>
+
+    <dimen name="search_header_margin_bottom">22dp</dimen>
+    <dimen name="search_eyebrow_size">12sp</dimen>
+    <dimen name="search_page_title_size">34sp</dimen>
+    <dimen name="search_page_subtitle_size">15sp</dimen>
+
+    <dimen name="search_input_height">76dp</dimen>
+    <dimen name="search_input_padding_horizontal">18dp</dimen>
+    <dimen name="search_input_padding_vertical">16dp</dimen>
+    <dimen name="search_input_icon_size">22dp</dimen>
+    <dimen name="search_input_text_gap">14dp</dimen>
+    <dimen name="search_input_title_size">18sp</dimen>
+    <dimen name="search_input_hint_size">13sp</dimen>
+    <dimen name="search_input_action_gap">12dp</dimen>
+    <dimen name="search_input_action_size">12sp</dimen>
+    <dimen name="search_input_action_padding_horizontal">12dp</dimen>
+    <dimen name="search_input_action_padding_vertical">8dp</dimen>
+    <dimen name="search_input_card_corner_radius">24dp</dimen>
+
+    <dimen name="search_quick_section_margin_top">24dp</dimen>
+    <dimen name="search_quick_title_size">20sp</dimen>
+    <dimen name="search_quick_subtitle_size">14sp</dimen>
+    <dimen name="search_chip_row_margin_top">14dp</dimen>
+    <dimen name="search_chip_height">42dp</dimen>
+    <dimen name="search_chip_min_width">108dp</dimen>
+    <dimen name="search_chip_horizontal_padding">18dp</dimen>
+    <dimen name="search_chip_gap">10dp</dimen>
+    <dimen name="search_chip_text_size">14sp</dimen>
+    <dimen name="search_chip_corner_radius">21dp</dimen>
+
+    <dimen name="search_section_gap">18dp</dimen>
+    <dimen name="search_section_padding_horizontal">18dp</dimen>
+    <dimen name="search_section_padding_top">18dp</dimen>
+    <dimen name="search_section_padding_bottom">18dp</dimen>
+    <dimen name="search_section_corner_radius">24dp</dimen>
+    <dimen name="search_section_title_size">20sp</dimen>
+    <dimen name="search_section_subtitle_size">13sp</dimen>
+    <dimen name="search_row_margin_top">14dp</dimen>
+    <dimen name="search_row_height">196dp</dimen>
+    <dimen name="search_row_padding_bottom">4dp</dimen>
+
+    <dimen name="search_accent_primary_size">260dp</dimen>
+    <dimen name="search_accent_primary_shift_x">80dp</dimen>
+    <dimen name="search_accent_primary_shift_y">-72dp</dimen>
+    <dimen name="search_accent_secondary_size">190dp</dimen>
+    <dimen name="search_accent_secondary_shift_x">-74dp</dimen>
+    <dimen name="search_accent_secondary_shift_y">96dp</dimen>
+</resources>

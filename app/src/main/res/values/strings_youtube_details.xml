@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="youtube_details_play">Play</string>
+    <string name="youtube_details_download">Download</string>
+    <string name="youtube_details_back">Back</string>
+    <string name="youtube_details_checking">Checking resolutions…</string>
+    <string name="youtube_details_more_from">More from %1$s</string>
+    <string name="youtube_details_saved_offline">Saved offline · %1$s — tap to play</string>
+    <string name="youtube_details_downloading">Downloading %1$s · see Downloads</string>
+    <string name="youtube_download_pick_title">Download · choose resolution</string>
+    <string name="youtube_download_started">Download started · %1$s</string>
+    <string name="youtube_download_already_done">You already downloaded this in %1$s.</string>
+    <string name="youtube_download_already_active">This resolution is already downloading.</string>
+    <string name="youtube_download_failed">Android could not start the download.</string>
+    <string name="youtube_download_sign_in">Please sign in to download.</string>
+    <string name="youtube_download_premium">Downloads are available with Premium.</string>
+    <string name="youtube_download_webm_note">WebM · may not play on some TV boxes</string>
+    <string name="youtube_details_share">Share</string>
+    <string name="youtube_details_qualities">Qualities</string>
+    <string name="youtube_details_card_checking">Checking resolutions…</string>
+    <string name="youtube_details_card_ready">%1$d resolutions · Best: %2$s</string>
+    <string name="youtube_details_card_ready_one">1 resolution · %1$s</string>
+    <string name="youtube_details_card_stream_only">Streaming only</string>
+    <string name="youtube_details_card_stream_only_sub">No downloadable version of this video</string>
+    <string name="youtube_details_card_saved">Saved offline · %1$s</string>
+    <string name="youtube_details_card_saved_sub">Plays without internet</string>
+    <string name="youtube_details_card_downloading">Downloading %1$s</string>
+    <string name="youtube_details_card_downloading_sub">Track progress in Downloads</string>
+    <string name="youtube_details_card_retry">Couldn\'t load resolutions</string>
+    <string name="youtube_details_card_retry_sub">Tap to try again</string>
+    <string name="youtube_details_retry">Retry</string>
+</resources>

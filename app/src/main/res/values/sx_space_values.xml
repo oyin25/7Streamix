@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="sx_space_canvas">#101214</color>
+    <color name="sx_space_text">#F5F5F4</color>
+    <color name="sx_space_muted">#ABB0AF</color>
+    <color name="sx_space_accent">#D5EA32</color>
+    <color name="sx_space_danger">#FF969D</color>
+    <dimen name="sx_space_padding">20dp</dimen>
+    <dimen name="sx_space_title">28sp</dimen>
+    <style name="SxSpaceDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#D5EA32</item>
+        <item name="android:windowBackground">#191C1F</item>
+        <item name="android:textColorPrimary">#F5F5F4</item>
+        <item name="android:textColorSecondary">#ABB0AF</item>
+        <item name="android:windowMinWidthMajor">88%</item>
+        <item name="android:windowMinWidthMinor">92%</item>
+    </style>
+</resources>

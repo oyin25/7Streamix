@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/playbackSourceRow"
+    android:layout_width="220dp"
+    android:layout_height="@dimen/detail_action_button_height"
+    android:layout_marginStart="@dimen/detail_button_gap"
+    android:background="@drawable/detail_button_secondary_selector"
+    android:clickable="true"
+    android:focusable="true"
+    android:focusableInTouchMode="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <LinearLayout
+        android:id="@+id/playbackSourceContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="12dp">
+
+        <LinearLayout
+            android:id="@+id/playbackSourceCopy"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/playbackSourceStatusText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Sources"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/playbackSourceMetaText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Finding providers…"
+                android:textColor="#A6A6AC"
+                android:textSize="10.5sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/playbackSourceActionWrap"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- Kept for exact mobile/TV view compatibility; compact TV uses only chevron. -->
+            <TextView
+                android:id="@+id/playbackSourceActionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Sources"
+                android:textColor="#D5EA32"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/playbackSourceChevronIcon"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:contentDescription="Sources"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_settings_chevron_right"
+                app:tint="#D5EA32" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/playbackSourceSkeleton"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="14dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <org.mayweb.streamix.SkeletonShimmerView
+                android:id="@+id/playbackSourceSkeletonTitle"
+                android:layout_width="86dp"
+                android:layout_height="14dp"
+                android:background="@drawable/bg_skeleton_round"
+                android:clipToOutline="true" />
+
+            <org.mayweb.streamix.SkeletonShimmerView
+                android:id="@+id/playbackSourceSkeletonMeta"
+                android:layout_width="122dp"
+                android:layout_height="9dp"
+                android:layout_marginTop="5dp"
+                android:background="@drawable/bg_skeleton_round"
+                android:clipToOutline="true" />
+
+        </LinearLayout>
+
+        <org.mayweb.streamix.SkeletonShimmerView
+            android:id="@+id/playbackSourceSkeletonAction"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_skeleton_round"
+            android:clipToOutline="true" />
+
+    </LinearLayout>
+
+</FrameLayout>

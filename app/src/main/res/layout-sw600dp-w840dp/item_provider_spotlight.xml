@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="196dp"
+    android:layout_height="294dp"
+    android:layout_marginEnd="13dp"
+    android:padding="5dp"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true"
+    android:focusableInTouchMode="false"
+    android:clickable="true">
+
+    <org.mayweb.streamix.SkeletonShimmerView
+        android:id="@+id/posterSkeleton"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_skeleton_round"
+        android:clipToOutline="true"
+        android:visibility="gone"
+        android:clickable="false"
+        android:focusable="false" />
+
+    <ImageView
+        android:id="@+id/posterImage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_poster_card"
+        android:src="@drawable/poster_placeholder_1"
+        android:scaleType="centerCrop"
+        android:clipToOutline="true"
+        android:contentDescription="Media poster"
+        android:clickable="false"
+        android:focusable="false" />
+
+    <TextView
+        android:id="@+id/posterBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/qualityBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:visibility="gone" />
+
+</FrameLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="reel_bg">#050505</color>
+    <color name="reel_surface">#121410</color>
+    <color name="reel_surface_raised">#1B1E17</color>
+    <color name="reel_poster_dim">#29000000</color>
+
+    <color name="reel_accent">#D5EA32</color>
+    <color name="reel_accent_start">#E3F55E</color>
+    <color name="reel_accent_end">#C4DA25</color>
+    <color name="reel_accent_soft">#26D5EA32</color>
+    <color name="reel_on_accent">#0B0D05</color>
+
+    <color name="reel_text_primary">#FFFFFF</color>
+    <color name="reel_text_secondary">#C7FFFFFF</color>
+    <color name="reel_text_tertiary">#8AFFFFFF</color>
+
+    <color name="reel_glass_fill">#52000000</color>
+    <color name="reel_glass_stroke">#2EFFFFFF</color>
+    <color name="reel_icon_tile">#1FFFFFFF</color>
+    <color name="reel_divider">#18FFFFFF</color>
+    <color name="reel_ripple">#33FFFFFF</color>
+    <color name="reel_ripple_dark">#26000000</color>
+    <color name="reel_like">#FF4D6D</color>
+
+    <color name="reel_scrim_strong">#F5050505</color>
+    <color name="reel_scrim_mid">#97050505</color>
+    <color name="reel_scrim_clear">#00050505</color>
+    <color name="reel_scrim_top">#7A000000</color>
+    <color name="reel_scrim_top_clear">#00000000</color>
+</resources>

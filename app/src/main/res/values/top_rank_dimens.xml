@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+         Mobile Top 10 proportions.
+
+         Designed to visually match the normal 100 x 150dp poster rails:
+         a smaller, brighter outlined rank tucked behind a 100 x 150 poster.
+    -->
+    <dimen name="top_rank_item_width">166dp</dimen>
+    <dimen name="top_rank_item_height">158dp</dimen>
+
+    <dimen name="top_rank_content_height">150dp</dimen>
+
+    <dimen name="top_rank_number_width">72dp</dimen>
+
+    <dimen name="top_rank_poster_width">100dp</dimen>
+    <dimen name="top_rank_poster_height">150dp</dimen>
+
+    <dimen name="top_rank_poster_overlap">-8dp</dimen>
+    <dimen name="top_rank_poster_radius">6dp</dimen>
+
+    <dimen name="top_rank_item_gap">4dp</dimen>
+
+</resources>

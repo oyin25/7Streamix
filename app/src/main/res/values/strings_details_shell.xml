@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="detail_backdrop_description">Details backdrop artwork</string>
+    <string name="detail_poster_description">Details poster artwork</string>
+    <string name="detail_back_action">Back</string>
+    <string name="detail_play_action">Play</string>
+    <string name="detail_my_list_action">+ My List</string>
+    <string name="detail_title_placeholder">Movie Title</string>
+    <string name="detail_meta_placeholder">2026 &#8226; Action &#8226; 2h</string>
+    <string name="detail_rating_placeholder">&#9733; 8.5</string>
+    <string name="detail_overview_placeholder">Overview</string>
+    <string name="detail_trailer_title">Trailers &amp; Videos</string>
+    <string name="detail_cast_title">Cast</string>
+    <string name="detail_recommendation_title">More Like This</string>
+</resources>

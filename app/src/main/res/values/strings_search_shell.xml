@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_page_eyebrow">Discover</string>
+    <string name="search_page_title">Search</string>
+    <string name="search_page_subtitle">Find movies, shows and people fast. Open a full search or jump in through what everyone is already watching.</string>
+    <string name="search_input_icon_description">Search</string>
+    <string name="search_input_primary">Find titles, genres and cast</string>
+    <string name="search_input_hint">Press OK to type, or pick a quick trend below.</string>
+    <string name="search_input_action">Open</string>
+    <string name="search_quick_title">Quick Click</string>
+    <string name="search_quick_subtitle">Trending shortcuts you can launch instantly.</string>
+    <string name="search_chip_trending_now">Trending Now</string>
+    <string name="search_chip_most_watched">Most Watched</string>
+    <string name="search_chip_new_releases">New Releases</string>
+    <string name="search_chip_nollywood">Nollywood</string>
+    <string name="search_chip_kdrama">K-Drama</string>
+    <string name="search_chip_scifi">Sci-Fi</string>
+    <string name="trending_movies_title">Trending Movies</string>
+    <string name="trending_movies_subtitle">The film titles viewers are opening most right now.</string>
+    <string name="trending_shows_title">Trending TV Shows</string>
+    <string name="trending_shows_subtitle">Series people are following, binging and coming back to.</string>
+</resources>
